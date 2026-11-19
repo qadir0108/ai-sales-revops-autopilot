@@ -126,7 +126,7 @@ if __name__ == "__main__":
     build(dict(
         title="AI Sales & RevOps Autopilot", kicker="Design document · n8n + Claude · HubSpot · B2B lead generation and sales",
         subtitle="Inbound qualification, researched outbound, reply handling, meeting prep and pipeline review, with compliance built in and people approving every customer-facing step.",
-        disclaimer="Reference design by the author. Job counts from Upwork search on 19 November 2026.",
+        disclaimer="Reference design by Kamran Qadir. Job counts from Upwork search on 19 November 2026.",
         out=ROOT / "docs" / "AI-Sales-RevOps-Autopilot-Design.html", images="images", wf_paths=wf, systems=SYSTEMS,
         triggers={"SRAInboundLead01": "Web form, LinkedIn, chat webhooks", "SRAOutboundSeq01": "Weekdays 07:00", "SRAReplyHandler1": "Sequencer + inbox webhooks",
                   "SRAMeetingPrep01": "Every 30 min + transcript webhook", "SRAPipelineRev01": "Mondays 07:00", "SRAErrorHandler01": "Any workflow error"},

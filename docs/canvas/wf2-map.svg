@@ -1,19 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-141.68421052631578 -351.6842105263158 4043.3684210526317 903.3684210526316" width="4043.3684210526317" height="903.3684210526316" font-family="Segoe UI, Arial, sans-serif"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dee2e6"/></pattern></defs><rect x="-141.68421052631578" y="-351.6842105263158" width="4043.3684210526317" height="903.3684210526316" fill="#fafbfc"/><rect x="-141.68421052631578" y="-351.6842105263158" width="4043.3684210526317" height="903.3684210526316" fill="url(#dots)"/><rect x="-200" y="-600" width="860" height="200" rx="6" fill="#fff5d6" stroke="#f0d78c"/>
-<text x="-188" y="-574" font-size="15" font-weight="700" fill="#3d3a2a">Outbound research &amp; personalised sequences</text>
-<text x="-188" y="-550" font-size="12.5" font-weight="400" fill="#3d3a2a">Every weekday morning: contacts marked outbound-ready in HubSpot are filtered for compliance and capped, a Claude</text>
-<text x="-188" y="-534" font-size="12.5" font-weight="400" fill="#3d3a2a">research agent studies each account (website, recent news, CRM history) and writes a first line and email with</text>
-<text x="-188" y="-518" font-size="12.5" font-weight="400" fill="#3d3a2a">evidence. Code checks every claim has a source. An SDR approves the day&#x27;s batch before anything goes to the</text>
-<text x="-188" y="-502" font-size="12.5" font-weight="400" fill="#3d3a2a">sequencer.</text>
-<path d="M1020.0,280 C1020.0,220 1300.0,160 1300.0,100" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="1020.0" y="272" font-size="10.5" fill="#7048e8" text-anchor="middle">model</text>
-<path d="M1200.0,280 C1200.0,220 1300.0,160 1300.0,100" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="1200.0" y="272" font-size="10.5" fill="#7048e8" text-anchor="middle">tool</text>
-<path d="M1380.0,280 C1380.0,220 1300.0,160 1300.0,100" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="1380.0" y="272" font-size="10.5" fill="#7048e8" text-anchor="middle">tool</text>
-<path d="M1560.0,280 C1560.0,220 1300.0,160 1300.0,100" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="1560.0" y="272" font-size="10.5" fill="#7048e8" text-anchor="middle">tool</text>
-<path d="M1740.0,280 C1740.0,220 1300.0,160 1300.0,100" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
-<text x="1740.0" y="272" font-size="10.5" fill="#7048e8" text-anchor="middle">parser</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-141.68421052631578 -351.6842105263158 4043.3684210526317 903.3684210526316" width="4043.3684210526317" height="903.3684210526316" font-family="Segoe UI, Arial, sans-serif"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dee2e6"/></pattern></defs><rect x="-141.68421052631578" y="-351.6842105263158" width="4043.3684210526317" height="903.3684210526316" fill="#F8FAFC"/><rect x="-141.68421052631578" y="-351.6842105263158" width="4043.3684210526317" height="903.3684210526316" fill="url(#dots)"/><path d="M1020.0,280 C1020.0,220 1300.0,160 1300.0,100" fill="none" stroke="#8B5CF6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1020.0" y="272" font-size="10.5" fill="#8B5CF6" text-anchor="middle">model</text>
+<path d="M1200.0,280 C1200.0,220 1300.0,160 1300.0,100" fill="none" stroke="#8B5CF6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1200.0" y="272" font-size="10.5" fill="#8B5CF6" text-anchor="middle">tool</text>
+<path d="M1380.0,280 C1380.0,220 1300.0,160 1300.0,100" fill="none" stroke="#8B5CF6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1380.0" y="272" font-size="10.5" fill="#8B5CF6" text-anchor="middle">tool</text>
+<path d="M1560.0,280 C1560.0,220 1300.0,160 1300.0,100" fill="none" stroke="#8B5CF6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1560.0" y="272" font-size="10.5" fill="#8B5CF6" text-anchor="middle">tool</text>
+<path d="M1740.0,280 C1740.0,220 1300.0,160 1300.0,100" fill="none" stroke="#8B5CF6" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1740.0" y="272" font-size="10.5" fill="#8B5CF6" text-anchor="middle">parser</text>
 <path d="M2400,50.0 C2465.0,50.0 2465.0,50.0 2530,50.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
 <path d="M2521,45.0 L2530,50.0 L2521,55.0 z" fill="#8f99a8"/>
 <path d="M100,50.0 C165.0,50.0 165.0,50.0 230,50.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
@@ -54,91 +48,91 @@
 <path d="M3671,45.0 L3680,50.0 L3671,55.0 z" fill="#8f99a8"/>
 <path d="M560,-150.0 C2120.0,-150.0 2120.0,50.0 3680,50.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
 <path d="M3671,45.0 L3680,50.0 L3671,55.0 z" fill="#8f99a8"/>
-<rect x="0" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="0" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <path d="M2,40 L-14,50 L2,60" fill="#e8590c"/>
 <text x="50.0" y="57.0" font-size="19" font-weight="700" fill="#e8590c" text-anchor="middle">CRON</text>
 <text x="50.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Weekdays 07:00</text>
-<rect x="230" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="230" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="280.0" y="57.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
 <text x="280.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Kill switch: sales</text>
 <text x="280.0" y="139" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">paused?</text>
-<rect x="460" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="460" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="510.0" y="57.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
 <text x="510.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot:</text>
 <text x="510.0" y="139" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">outbound-ready</text>
 <text x="510.0" y="156" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">contacts</text>
 <text x="510.0" y="175" font-size="11.5" fill="#6a737d" text-anchor="middle">POST</text>
-<rect x="690" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="690" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="740.0" y="57.0" font-size="19" font-weight="700" fill="#1864ab" text-anchor="middle">PG</text>
 <text x="740.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Suppression list</text>
 <text x="740.0" y="139" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(today)</text>
-<rect x="920" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="920" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="970.0" y="57.0" font-size="19" font-weight="700" fill="#f08c00" text-anchor="middle">{ }</text>
 <text x="970.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Compliance filter +</text>
 <text x="970.0" y="139" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">daily cap</text>
-<rect x="1150" y="0" width="300" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="1150" y="0" width="300" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="1166" y="30" font-size="13" font-weight="700" fill="#7048e8">AGENT</text>
 <text x="1166" y="54" font-size="14" font-weight="600" fill="#1f2328">Research agent</text>
-<circle cx="1020" cy="320" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<circle cx="1020" cy="320" r="40" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="1020" y="326" font-size="15" font-weight="700" fill="#c96442" text-anchor="middle">A\</text>
 <text x="1020.0" y="380" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Claude Opus</text>
 <text x="1020.0" y="397" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(research)</text>
 <text x="1020.0" y="416" font-size="11.5" fill="#6a737d" text-anchor="middle">claude-opus-5-5</text>
-<circle cx="1200" cy="320" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<circle cx="1200" cy="320" r="40" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="1200" y="326" font-size="15" font-weight="700" fill="#3b5bdb" text-anchor="middle">TOOL</text>
 <text x="1200.0" y="380" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Tool: company</text>
 <text x="1200.0" y="397" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">website</text>
-<circle cx="1380" cy="320" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<circle cx="1380" cy="320" r="40" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="1380" y="326" font-size="15" font-weight="700" fill="#3b5bdb" text-anchor="middle">TOOL</text>
 <text x="1380.0" y="380" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Tool: recent news</text>
-<circle cx="1560" cy="320" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<circle cx="1560" cy="320" r="40" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="1560" y="326" font-size="15" font-weight="700" fill="#3b5bdb" text-anchor="middle">TOOL</text>
 <text x="1560.0" y="380" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Tool: CRM history</text>
-<circle cx="1740" cy="320" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<circle cx="1740" cy="320" r="40" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="1740" y="326" font-size="15" font-weight="700" fill="#7048e8" text-anchor="middle">JSON</text>
 <text x="1740.0" y="380" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Personalised email</text>
-<rect x="1840" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="1840" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="1890.0" y="57.0" font-size="19" font-weight="700" fill="#f08c00" text-anchor="middle">{ }</text>
 <text x="1890.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Claim + content</text>
 <text x="1890.0" y="139" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">check</text>
-<rect x="2070" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="2070" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="2120.0" y="57.0" font-size="19" font-weight="700" fill="#e8590c" text-anchor="middle">AGG</text>
 <text x="2120.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Batch for review</text>
-<rect x="2300" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#e03131" stroke-width="3"/>
+<rect x="2300" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#EF4444" stroke-width="3"/>
 <text x="2350.0" y="57.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
-<rect x="2370" y="-12" width="42" height="20" rx="10" fill="#e03131"/><text x="2391" y="3" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">GATE</text>
+<rect x="2370" y="-12" width="42" height="20" rx="10" fill="#EF4444"/><text x="2391" y="3" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">GATE</text>
 <text x="2350.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: SDR approves</text>
 <text x="2350.0" y="139" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">today&#x27;s batch</text>
 <text x="2350.0" y="158" font-size="11.5" fill="#6a737d" text-anchor="middle">send and wait: approval</text>
-<rect x="2530" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="2530" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="2580.0" y="57.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
 <text x="2580.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: SDR approves</text>
 <text x="2580.0" y="139" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">today&#x27;s batch:</text>
 <text x="2580.0" y="156" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">approved?</text>
-<rect x="2760" y="-100" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="2760" y="-100" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="2810.0" y="-43.0" font-size="15" font-weight="700" fill="#0c8599" text-anchor="middle">SPLIT</text>
 <text x="2810.0" y="22" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Approved emails</text>
-<rect x="2990" y="-100" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="2990" y="-100" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="3040.0" y="-43.0" font-size="15" font-weight="700" fill="#495057" text-anchor="middle">FILTE</text>
 <text x="3040.0" y="22" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Only ready to send</text>
-<rect x="3220" y="-100" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="3220" y="-100" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="3270.0" y="-43.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
 <text x="3270.0" y="22" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Sequencer: add lead</text>
 <text x="3270.0" y="39" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">to campaign</text>
 <text x="3270.0" y="58" font-size="11.5" fill="#6a737d" text-anchor="middle">POST SEQUENCER_API_URL</text>
-<rect x="3450" y="-100" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="3450" y="-100" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="3500.0" y="-43.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
 <text x="3500.0" y="22" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: log</text>
 <text x="3500.0" y="39" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">outbound</text>
 <text x="3500.0" y="58" font-size="11.5" fill="#6a737d" text-anchor="middle">PATCH</text>
-<rect x="2760" y="120" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="2760" y="120" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="2810.0" y="177.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
 <text x="2810.0" y="242" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: batch held</text>
 <text x="2810.0" y="261" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
-<rect x="460" y="-200" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="460" y="-200" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="510.0" y="-143.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
 <text x="510.0" y="-78" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: paused</text>
 <text x="510.0" y="-59" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
-<rect x="3680" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<rect x="3680" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#ADB5BD" stroke-width="2"/>
 <text x="3730.0" y="57.0" font-size="19" font-weight="700" fill="#1864ab" text-anchor="middle">PG</text>
-<text x="3730.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Audit: outbound</text><circle cx="6" cy="6" r="40.8421052631579" fill="#1d4ed8" stroke="#ffffff" stroke-width="6.8"/><text x="6" y="22.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">1</text><circle cx="236" cy="6" r="40.8421052631579" fill="#b45309" stroke="#ffffff" stroke-width="6.8"/><text x="236" y="22.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">2</text><circle cx="466" cy="-194" r="40.8421052631579" fill="#0369a1" stroke="#ffffff" stroke-width="6.8"/><text x="466" y="-177.1" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">3</text><circle cx="466" cy="6" r="40.8421052631579" fill="#0f766e" stroke="#ffffff" stroke-width="6.8"/><text x="466" y="22.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">4</text><circle cx="696" cy="6" r="40.8421052631579" fill="#b45309" stroke="#ffffff" stroke-width="6.8"/><text x="696" y="22.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">5</text><circle cx="926" cy="6" r="40.8421052631579" fill="#b45309" stroke="#ffffff" stroke-width="6.8"/><text x="926" y="22.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">6</text><circle cx="1156" cy="6" r="40.8421052631579" fill="#7c3aed" stroke="#ffffff" stroke-width="6.8"/><text x="1156" y="22.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">7</text><circle cx="986" cy="286" r="40.8421052631579" fill="#7c3aed" stroke="#ffffff" stroke-width="6.8"/><text x="986" y="302.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">8</text><circle cx="1166" cy="286" r="40.8421052631579" fill="#7c3aed" stroke="#ffffff" stroke-width="6.8"/><text x="1166" y="302.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">9</text><circle cx="1346" cy="286" r="40.8421052631579" fill="#7c3aed" stroke="#ffffff" stroke-width="6.8"/><text x="1346" y="302.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">10</text><circle cx="1526" cy="286" r="40.8421052631579" fill="#7c3aed" stroke="#ffffff" stroke-width="6.8"/><text x="1526" y="302.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">11</text><circle cx="1706" cy="286" r="40.8421052631579" fill="#7c3aed" stroke="#ffffff" stroke-width="6.8"/><text x="1706" y="302.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">12</text><circle cx="1846" cy="6" r="40.8421052631579" fill="#b45309" stroke="#ffffff" stroke-width="6.8"/><text x="1846" y="22.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">13</text><circle cx="2076" cy="6" r="40.8421052631579" fill="#475569" stroke="#ffffff" stroke-width="6.8"/><text x="2076" y="22.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">14</text><circle cx="2306" cy="6" r="40.8421052631579" fill="#be123c" stroke="#ffffff" stroke-width="6.8"/><text x="2306" y="22.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">15</text><circle cx="2536" cy="6" r="40.8421052631579" fill="#be123c" stroke="#ffffff" stroke-width="6.8"/><text x="2536" y="22.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">16</text><circle cx="2766" cy="-94" r="40.8421052631579" fill="#475569" stroke="#ffffff" stroke-width="6.8"/><text x="2766" y="-77.1" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">17</text><circle cx="2766" cy="126" r="40.8421052631579" fill="#0369a1" stroke="#ffffff" stroke-width="6.8"/><text x="2766" y="142.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">18</text><circle cx="2996" cy="-94" r="40.8421052631579" fill="#475569" stroke="#ffffff" stroke-width="6.8"/><text x="2996" y="-77.1" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">19</text><circle cx="3226" cy="-94" r="40.8421052631579" fill="#0f766e" stroke="#ffffff" stroke-width="6.8"/><text x="3226" y="-77.1" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">20</text><circle cx="3456" cy="-94" r="40.8421052631579" fill="#0f766e" stroke="#ffffff" stroke-width="6.8"/><text x="3456" y="-77.1" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">21</text><circle cx="3686" cy="6" r="40.8421052631579" fill="#334155" stroke="#ffffff" stroke-width="6.8"/><text x="3686" y="22.9" font-size="47.0" font-weight="700" fill="#ffffff" text-anchor="middle">22</text></svg>
+<text x="3730.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Audit: outbound</text><circle cx="-18.378947368421056" cy="-18.378947368421056" r="40.8421052631579" fill="#2563EB" stroke="#ffffff" stroke-width="6.8"/><text x="-18.378947368421056" y="-1.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text><circle cx="211.62105263157895" cy="-18.378947368421056" r="40.8421052631579" fill="#F59E0B" stroke="#ffffff" stroke-width="6.8"/><text x="211.62105263157895" y="-1.5" font-size="47.0" font-weight="700" fill="#0B1220" text-anchor="middle">2</text><circle cx="441.62105263157895" cy="-218.37894736842105" r="40.8421052631579" fill="#1F2937" stroke="#ffffff" stroke-width="6.8"/><text x="441.62105263157895" y="-201.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text><circle cx="441.62105263157895" cy="-18.378947368421056" r="40.8421052631579" fill="#06B6D4" stroke="#ffffff" stroke-width="6.8"/><text x="441.62105263157895" y="-1.5" font-size="47.0" font-weight="700" fill="#0B1220" text-anchor="middle">4</text><circle cx="671.6210526315789" cy="-18.378947368421056" r="40.8421052631579" fill="#F59E0B" stroke="#ffffff" stroke-width="6.8"/><text x="671.6210526315789" y="-1.5" font-size="47.0" font-weight="700" fill="#0B1220" text-anchor="middle">5</text><circle cx="901.6210526315789" cy="-18.378947368421056" r="40.8421052631579" fill="#F59E0B" stroke="#ffffff" stroke-width="6.8"/><text x="901.6210526315789" y="-1.5" font-size="47.0" font-weight="700" fill="#0B1220" text-anchor="middle">6</text><circle cx="1131.621052631579" cy="-18.378947368421056" r="40.8421052631579" fill="#8B5CF6" stroke="#ffffff" stroke-width="6.8"/><text x="1131.621052631579" y="-1.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text><circle cx="961.6210526315789" cy="261.62105263157895" r="40.8421052631579" fill="#8B5CF6" stroke="#ffffff" stroke-width="6.8"/><text x="961.6210526315789" y="278.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text><circle cx="1141.621052631579" cy="261.62105263157895" r="40.8421052631579" fill="#8B5CF6" stroke="#ffffff" stroke-width="6.8"/><text x="1141.621052631579" y="278.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text><circle cx="1321.621052631579" cy="261.62105263157895" r="40.8421052631579" fill="#8B5CF6" stroke="#ffffff" stroke-width="6.8"/><text x="1321.621052631579" y="278.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text><circle cx="1501.621052631579" cy="261.62105263157895" r="40.8421052631579" fill="#8B5CF6" stroke="#ffffff" stroke-width="6.8"/><text x="1501.621052631579" y="278.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">11</text><circle cx="1681.621052631579" cy="261.62105263157895" r="40.8421052631579" fill="#8B5CF6" stroke="#ffffff" stroke-width="6.8"/><text x="1681.621052631579" y="278.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">12</text><circle cx="1821.621052631579" cy="-18.378947368421056" r="40.8421052631579" fill="#F59E0B" stroke="#ffffff" stroke-width="6.8"/><text x="1821.621052631579" y="-1.5" font-size="47.0" font-weight="700" fill="#0B1220" text-anchor="middle">13</text><circle cx="2051.621052631579" cy="-18.378947368421056" r="40.8421052631579" fill="#6B7280" stroke="#ffffff" stroke-width="6.8"/><text x="2051.621052631579" y="-1.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">14</text><circle cx="2281.621052631579" cy="-18.378947368421056" r="40.8421052631579" fill="#EF4444" stroke="#ffffff" stroke-width="6.8"/><text x="2281.621052631579" y="-1.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">15</text><circle cx="2511.621052631579" cy="-18.378947368421056" r="40.8421052631579" fill="#EF4444" stroke="#ffffff" stroke-width="6.8"/><text x="2511.621052631579" y="-1.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">16</text><circle cx="2741.621052631579" cy="-118.37894736842105" r="40.8421052631579" fill="#6B7280" stroke="#ffffff" stroke-width="6.8"/><text x="2741.621052631579" y="-101.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">17</text><circle cx="2741.621052631579" cy="101.62105263157895" r="40.8421052631579" fill="#1F2937" stroke="#ffffff" stroke-width="6.8"/><text x="2741.621052631579" y="118.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">18</text><circle cx="2971.621052631579" cy="-118.37894736842105" r="40.8421052631579" fill="#6B7280" stroke="#ffffff" stroke-width="6.8"/><text x="2971.621052631579" y="-101.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">19</text><circle cx="3201.621052631579" cy="-118.37894736842105" r="40.8421052631579" fill="#06B6D4" stroke="#ffffff" stroke-width="6.8"/><text x="3201.621052631579" y="-101.5" font-size="47.0" font-weight="700" fill="#0B1220" text-anchor="middle">20</text><circle cx="3431.621052631579" cy="-118.37894736842105" r="40.8421052631579" fill="#06B6D4" stroke="#ffffff" stroke-width="6.8"/><text x="3431.621052631579" y="-101.5" font-size="47.0" font-weight="700" fill="#0B1220" text-anchor="middle">21</text><circle cx="3661.621052631579" cy="-18.378947368421056" r="40.8421052631579" fill="#0B1220" stroke="#ffffff" stroke-width="6.8"/><text x="3661.621052631579" y="-1.5" font-size="47.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">22</text></svg>

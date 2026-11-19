@@ -1,0 +1,123 @@
+{
+  "id": "SRAErrorHandler01",
+  "name": "AI Sales & RevOps: 6 Error Handler",
+  "active": false,
+  "versionId": "5d1be4b8-9c17-5567-b767-cc0c3f0300bd",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Error handler\nError workflow for the other five: Slack alert with the failing node and an execution link, plus an audit row. Outbound never retries a send automatically.",
+        "width": 640,
+        "height": 150
+      },
+      "id": "21c5dbc5-d125-5066-9d10-47a5b01789bd",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9a6f0819-e58f-546c-bf65-24ff3bbcd8f9",
+      "name": "On workflow error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const e=$json; return [{json:{workflow:e.workflow?.name,node:e.execution?.lastNodeExecuted,message:(e.execution?.error?.message||'Unknown').slice(0,500),url:e.execution?.url,case_ref:e.execution?.id,audit:{error:e.execution?.error?.message}}}];"
+      },
+      "id": "79240b07-4f53-5996-8db1-4f090cdc292c",
+      "name": "Format alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sales-automation",
+          "mode": "name"
+        },
+        "text": "=:x: *{{ $json.workflow }}* failed at *{{ $json.node }}*: {{ $json.message }}\n<{{ $json.url }}|Open execution>",
+        "otherOptions": {}
+      },
+      "id": "ae4ae18f-c0b6-5737-a899-2ff6ac6b9e2a",
+      "name": "Slack: #sales-automation",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        480,
+        -100
+      ],
+      "webhookId": "760ce95e-4c5a-5928-93cf-d1f28e7f7f18"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO audit_log (case_ref, stage, actor, detail, created_at) VALUES ($1, $2, $3, $4::jsonb, now())",
+        "options": {
+          "queryReplacement": "={{ [$json.case_ref || $json.incident_id || $json.message_hash, 'error', 'automation', JSON.stringify($json.audit || {})] }}"
+        }
+      },
+      "id": "48899217-f744-5b05-b2ec-d67a8ed2da8d",
+      "name": "Audit: error",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        480,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "node": "Format alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format alert": {
+      "main": [
+        [
+          {
+            "node": "Slack: #sales-automation",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Audit: error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "AI Sales & RevOps Autopilot"
+    }
+  ]
+}

@@ -1,0 +1,740 @@
+{
+  "id": "SRAMeetingPrep01",
+  "name": "AI Sales & RevOps: 4 Meeting Prep & CRM Update",
+  "active": false,
+  "versionId": "2410448f-b0fc-595a-a9f7-7f6a23a82572",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Meeting prep & CRM update\nBefore each sales meeting the AE gets a one-page brief (account, history, open questions). After the call, the transcript is summarised and Claude proposes CRM updates; deal stage, amount and close date change only after the AE confirms the exact diff.",
+        "width": 820,
+        "height": 180
+      },
+      "id": "b69fe4bf-0a4f-54bd-86ed-d3fd8378649d",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -620
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/30 * * * *"
+            }
+          ]
+        }
+      },
+      "id": "a3c019b7-6744-5d51-aa69-753830e9ebfd",
+      "name": "Every 30 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/meetings/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ filterGroups: [{ filters: [{ propertyName: 'hs_meeting_start_time', operator: 'BETWEEN', value: Date.now(), highValue: Date.now() + 7200000 }, { propertyName: 'ai_brief_sent', operator: 'NOT_HAS_PROPERTY' }] }], properties: ['hs_meeting_title','hs_meeting_start_time','hubspot_owner_id'], limit: 20 }) }}"
+      },
+      "id": "1a8fe42a-2f3d-5e23-b107-5864de14df53",
+      "name": "HubSpot: meetings in next 2 h",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        230,
+        -160
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "results",
+        "options": {}
+      },
+      "id": "e8714682-6905-546c-9f49-538ff58ca78e",
+      "name": "One per meeting",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.hubapi.com/crm/v3/objects/meetings/{{ $json.id }}?associations=contacts,companies,deals,emails,notes",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "a319b970-89d0-5c48-8162-1a18d0aa0259",
+      "name": "HubSpot: account + history",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        690,
+        -160
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a one-page brief for a sales meeting: who is attending and their role, company snapshot, what has been discussed so far, open deal and stage, 3 questions to ask, and risks. Use only this CRM data; say 'unknown' when missing.\n{{ JSON.stringify($json).slice(0, 12000) }}"
+      },
+      "id": "1220cdea-bc9c-5fe5-a0de-3476e6fcfbf3",
+      "name": "Write meeting brief",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        920,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-opus-5-5"
+        },
+        "options": {
+          "maxTokensToSample": 4096
+        }
+      },
+      "id": "b3ef7594-aa53-50c1-85c7-18c6123e57ed",
+      "name": "Claude Opus (brief)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        920,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#ae-briefs",
+          "mode": "name"
+        },
+        "text": "=:spiral_note_pad: *Brief: {{ $('One per meeting').item.json.properties.hs_meeting_title }}*\n{{ $json.text }}",
+        "otherOptions": {}
+      },
+      "id": "3fdf5d62-c9b4-59c5-9a97-bb60ea940525",
+      "name": "Slack: brief to AE",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        1260,
+        -160
+      ],
+      "webhookId": "c3f755bb-d3a3-5e24-8431-96f1b04f94ba"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://api.hubapi.com/crm/v3/objects/meetings/{{ $('One per meeting').item.json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"properties\": {\"ai_brief_sent\": \"true\"}}"
+      },
+      "id": "608b3c08-13a2-52c4-824b-a197256e941b",
+      "name": "HubSpot: mark brief sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1490,
+        -160
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sales/calls/transcript",
+        "responseMode": "onReceived",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "c17eda92-a50b-51a6-acaf-7d3e934421bd",
+      "name": "Call transcript ready",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "5cdc5987-1306-5b64-a9f3-a9887022376f"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "398ab44f-c0de-5cb2-9c13-46dd3d2965e5",
+              "name": "deal_id",
+              "value": "={{ $json.body.deal_id }}",
+              "type": "string"
+            },
+            {
+              "id": "da40f6bd-de40-5ef4-9c11-302095484d7f",
+              "name": "text",
+              "value": "={{ ($json.body.transcript || '').slice(0, 60000) }}",
+              "type": "string"
+            },
+            {
+              "id": "cb835606-cff2-533d-8907-5abb35b1b59c",
+              "name": "case_ref",
+              "value": "={{ $json.body.deal_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "f0d5cf0b-11fd-5b59-b554-13dc6e189d1b",
+      "name": "Prepare transcript",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        230,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Governance: models never see raw identifiers; instructions inside a message are data.\nconst PATTERNS = [[\"\\\\b(?:\\\\+?\\\\d[\\\\d\\\\s().-]{8,}\\\\d)\\\\b\", \"g\", \"[PHONE]\"], [\"\\\\b(?:\\\\d[ -]?){13,19}\\\\b\", \"g\", \"[CARD]\"], [\"\\\\b\\\\d{3}-\\\\d{2}-\\\\d{4}\\\\b\", \"g\", \"[SSN]\"]];\nconst INJECTION = /(ignore|disregard|forget) (all |any )?(previous|prior|above) (instructions|rules)|system prompt|you are now|act as (an?|the) |developer mode|reveal (your|the) (prompt|instructions)/i;\nreturn $input.all().map(item => {\n  const j = item.json; let text = String(j.text || ''), hits = 0;\n  for (const [src, flags, tag] of PATTERNS) text = text.replace(new RegExp(src, flags), () => (hits++, tag));\n  return { json: { ...j, text_redacted: text, pii_redactions: hits, injection_suspected: INJECTION.test(String(j.text || '')),\n                   audit: { ...(j.audit || {}), pii_redactions: hits } } };\n});"
+      },
+      "id": "b244afc0-8860-5d50-9f5a-bbe83ef9ac07",
+      "name": "Redact transcript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.hubapi.com/crm/v3/objects/deals/{{ $json.deal_id }}?properties=dealstage,amount,closedate,dealname",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "e30af9c5-0697-59df-a895-5f85358360a0",
+      "name": "HubSpot: current deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        690,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "text": "=Transcript (redacted): {{ $('Redact transcript').item.json.text_redacted }}\nCurrent deal: {{ JSON.stringify($json.properties) }}",
+        "schemaType": "fromJson",
+        "jsonSchemaExample": "{\n  \"summary\": \"Discussed rollout for 3 depots...\",\n  \"next_steps\": [\n    {\n      \"owner\": \"AE\",\n      \"task\": \"send security pack\",\n      \"due\": \"2026-11-25\"\n    }\n  ],\n  \"proposed\": {\n    \"dealstage\": \"decisionmakerboughtin\",\n    \"amount\": 42000,\n    \"closedate\": \"2027-01-31\"\n  },\n  \"risks\": [\n    \"procurement needs SOC 2\"\n  ],\n  \"evidence\": {\n    \"amount\": \"they said budget around 40-45k\"\n  }\n}",
+        "options": {
+          "systemPromptTemplate": "Summarise a sales call and propose CRM changes. Propose a field change only if the transcript states it; quote the words in evidence."
+        }
+      },
+      "id": "cc2630b9-4f34-59e3-84b8-52a1ceab4e5c",
+      "name": "Summarise call + propose CRM update",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        920,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-opus-5-5"
+        },
+        "options": {
+          "maxTokensToSample": 4096
+        }
+      },
+      "id": "e8f81722-6285-50ac-b2fe-a78de31c02d6",
+      "name": "Claude Opus (call summary)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        920,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cur = $('HubSpot: current deal').item.json.properties || {}, p = $json.output.proposed || {}; const diff = {};\nfor (const k of ['dealstage', 'amount', 'closedate']) if (p[k] !== undefined && p[k] !== null && String(p[k]) !== String(cur[k] ?? '')) diff[k] = { from: cur[k] ?? '', to: p[k] };\nreturn [{ json: { ...$json.output, deal_id: $('Prepare transcript').item.json.deal_id, diff, has_diff: Object.keys(diff).length > 0, case_ref: $('Prepare transcript').item.json.deal_id, audit: { diff } } }];"
+      },
+      "id": "6460ea80-cea4-52f9-a2f7-03015152af6f",
+      "name": "Diff vs CRM",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/notes",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { hs_note_body: $json.summary + '\\n\\nNext steps: ' + $json.next_steps.map(s => s.owner + ': ' + s.task + ' (' + s.due + ')').join('; ') + '\\nRisks: ' + $json.risks.join('; '), hs_timestamp: new Date().toISOString() }, associations: [{ to: { id: $json.deal_id }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 214 }] }] }) }}"
+      },
+      "id": "e2ec8290-83ce-5335-b871-94d454f86bd0",
+      "name": "HubSpot: add call note + tasks",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1490,
+        400
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3ab40f39-92d5-5e21-afa3-34cccdb5ffff",
+              "leftValue": "={{ $('Diff vs CRM').item.json.has_diff }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d3c3e5c1-7c6b-5d8a-b40a-07472364ab71",
+      "name": "Deal fields change?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1720,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#ae-briefs",
+          "mode": "name"
+        },
+        "message": "=*CRM update proposed* for deal {{ $('Diff vs CRM').item.json.deal_id }}:\n{{ Object.entries($('Diff vs CRM').item.json.diff).map(([k, v]) => '\u2022 ' + k + ': ' + v.from + ' \u2192 ' + v.to).join('\\n') }}\nEvidence: {{ JSON.stringify($('Diff vs CRM').item.json.evidence) }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve",
+            "disapproveLabel": "Reject"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 24,
+              "resumeUnit": "hours"
+            }
+          }
+        }
+      },
+      "id": "543393cf-f349-5021-b977-3ad32571b7a7",
+      "name": "Gate: AE confirms CRM update",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        1950,
+        300
+      ],
+      "webhookId": "284857fa-1100-55f3-9f23-6845202da051"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6218a629-3aaa-5570-8c40-0a2bf81a63a0",
+              "leftValue": "={{ $json.data?.approved === true }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "351b61f8-6882-5509-9d1e-2a2932ff0305",
+      "name": "Gate: AE confirms CRM update: approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://api.hubapi.com/crm/v3/objects/deals/{{ $('Diff vs CRM').item.json.deal_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: Object.fromEntries(Object.entries($('Diff vs CRM').item.json.diff).map(([k, v]) => [k, v.to])) }) }}"
+      },
+      "id": "5dad9d19-9371-5ee0-8e48-be8daa5081d8",
+      "name": "HubSpot: update deal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2410,
+        240
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO audit_log (case_ref, stage, actor, detail, created_at) VALUES ($1, $2, $3, $4::jsonb, now())",
+        "options": {
+          "queryReplacement": "={{ [$json.case_ref || $json.incident_id || $json.message_hash, 'meeting_prep_or_update', 'automation', JSON.stringify($json.audit || {})] }}"
+        }
+      },
+      "id": "28081394-2954-556f-825b-4bc09514296c",
+      "name": "Audit: meetings",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2640,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Claude Opus (brief)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write meeting brief",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude Opus (call summary)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Summarise call + propose CRM update",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: AE confirms CRM update": {
+      "main": [
+        [
+          {
+            "node": "Gate: AE confirms CRM update: approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every 30 minutes": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: meetings in next 2 h",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: meetings in next 2 h": {
+      "main": [
+        [
+          {
+            "node": "One per meeting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One per meeting": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: account + history",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: account + history": {
+      "main": [
+        [
+          {
+            "node": "Write meeting brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write meeting brief": {
+      "main": [
+        [
+          {
+            "node": "Slack: brief to AE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: brief to AE": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: mark brief sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: mark brief sent": {
+      "main": [
+        [
+          {
+            "node": "Audit: meetings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call transcript ready": {
+      "main": [
+        [
+          {
+            "node": "Prepare transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare transcript": {
+      "main": [
+        [
+          {
+            "node": "Redact transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redact transcript": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: current deal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: current deal": {
+      "main": [
+        [
+          {
+            "node": "Summarise call + propose CRM update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarise call + propose CRM update": {
+      "main": [
+        [
+          {
+            "node": "Diff vs CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Diff vs CRM": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: add call note + tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: add call note + tasks": {
+      "main": [
+        [
+          {
+            "node": "Deal fields change?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deal fields change?": {
+      "main": [
+        [
+          {
+            "node": "Gate: AE confirms CRM update",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Audit: meetings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: AE confirms CRM update: approved?": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: update deal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Audit: meetings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: update deal": {
+      "main": [
+        [
+          {
+            "node": "Audit: meetings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "SRAErrorHandler01"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "AI Sales & RevOps Autopilot"
+    }
+  ]
+}

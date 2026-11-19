@@ -1,0 +1,320 @@
+{
+  "id": "SRAPipelineRev01",
+  "name": "AI Sales & RevOps: 5 Weekly Pipeline Review",
+  "active": false,
+  "versionId": "d2149ceb-4939-5dd8-8211-e65fd5821690",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Weekly pipeline review\nMonday 07:00: open deals from HubSpot and funnel numbers from the audit log. Pipeline maths (coverage, weighted forecast, stalled deals, conversion by source) is code; Claude writes the narrative and three actions for the sales meeting.",
+        "width": 800,
+        "height": 170
+      },
+      "id": "c4435cac-3e5d-5e25-82e7-7d680f6735a7",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -480
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "d75952c7-99af-561b-891c-e512fc771274",
+      "name": "Mondays 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/deals/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"filterGroups\": [{\"filters\": [{\"propertyName\": \"hs_is_closed\", \"operator\": \"EQ\", \"value\": \"false\"}]}], \"properties\": [\"dealname\", \"amount\", \"dealstage\", \"closedate\", \"hs_lastmodifieddate\", \"lead_source\", \"hs_deal_stage_probability\"], \"limit\": 200}"
+      },
+      "id": "1f0325c7-5ebd-5881-aa99-2d3ec7e3a567",
+      "name": "HubSpot: open deals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        230,
+        -120
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT stage, count(*)::int AS n FROM audit_log WHERE created_at >= now() - interval '7 days' AND stage IN ('inbound_lead','outbound_batch','reply_handled','meeting_prep_or_update') GROUP BY stage",
+        "options": {}
+      },
+      "id": "c4087116-a677-5a4f-aad7-469ba1869024",
+      "name": "Funnel last 7 days",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        230,
+        120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "0574a9d3-bc51-517d-83c1-2cc8c2624018",
+      "name": "Both datasets",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        460,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const deals = ($('HubSpot: open deals').item.json.results || []).map(d => d.properties), funnel = $('Funnel last 7 days').all().map(i => i.json);\nconst quota = Number($env.QUARTER_QUOTA || 0), now = Date.now(); let total = 0, weighted = 0; const stalled = [], bySource = {};\nfor (const d of deals) { const a = Number(d.amount || 0), p = Number(d.hs_deal_stage_probability || 0); total += a; weighted += a * p;\n  if (now - new Date(d.hs_lastmodifieddate) > 14 * 864e5) stalled.push({ name: d.dealname, amount: a, stage: d.dealstage });\n  bySource[d.lead_source || 'unknown'] = (bySource[d.lead_source || 'unknown'] || 0) + a; }\nreturn [{ json: { open_deals: deals.length, pipeline: Math.round(total), weighted_forecast: Math.round(weighted), coverage: quota ? +(total / quota).toFixed(2) : null,\n  stalled: stalled.sort((a, b) => b.amount - a.amount).slice(0, 10), by_source: bySource, funnel, case_ref: 'pipeline-' + new Date().toISOString().slice(0, 10) } }];"
+      },
+      "id": "aad6be0b-59a6-546f-b476-0f035191111a",
+      "name": "Pipeline maths",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write this week's pipeline review for the sales meeting in at most 12 lines: pipeline and weighted forecast vs quota coverage, top stalled deals with a suggested next action each, which lead sources are working, and three actions for the team. Use only these numbers.\n{{ JSON.stringify($json) }}"
+      },
+      "id": "e3c1f3d4-e47f-55ff-b045-fc74ec84ba3a",
+      "name": "Write pipeline review",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        920,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-opus-5-5"
+        },
+        "options": {
+          "maxTokensToSample": 4096
+        }
+      },
+      "id": "e01985f0-f4d5-5d6f-95b7-497279460bee",
+      "name": "Claude Opus (review)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        920,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#revenue",
+          "mode": "name"
+        },
+        "text": "=:bar_chart: *Pipeline review {{ $today.toFormat('d LLL') }}*\n{{ $json.text }}",
+        "otherOptions": {}
+      },
+      "id": "ec4f3fe2-0bee-5683-8cce-3e1108be37fc",
+      "name": "Slack: #revenue",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        1260,
+        -100
+      ],
+      "webhookId": "d9aee0c6-a0de-5850-88e9-97367a0baccb"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $env.HEAD_OF_SALES_EMAIL }}",
+        "subject": "=Weekly pipeline review",
+        "emailType": "text",
+        "message": "={{ $('Write pipeline review').item.json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "bcc76c30-92bf-55c4-ace9-992791d00ae3",
+      "name": "Email: head of sales",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1260,
+        100
+      ],
+      "webhookId": "c9f31330-7b96-57f2-8917-48a2a0acfddc"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO audit_log (case_ref, stage, actor, detail, created_at) VALUES ($1, $2, $3, $4::jsonb, now())",
+        "options": {
+          "queryReplacement": "={{ [$json.case_ref || $json.incident_id || $json.message_hash, 'pipeline_review', 'automation', JSON.stringify($json.audit || {})] }}"
+        }
+      },
+      "id": "d85901f6-df3b-5d9f-bda3-5334fc73d164",
+      "name": "Audit: pipeline review",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1490,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Claude Opus (review)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write pipeline review",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mondays 07:00": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: open deals",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Funnel last 7 days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: open deals": {
+      "main": [
+        [
+          {
+            "node": "Both datasets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Funnel last 7 days": {
+      "main": [
+        [
+          {
+            "node": "Both datasets",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Both datasets": {
+      "main": [
+        [
+          {
+            "node": "Pipeline maths",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pipeline maths": {
+      "main": [
+        [
+          {
+            "node": "Write pipeline review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write pipeline review": {
+      "main": [
+        [
+          {
+            "node": "Slack: #revenue",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email: head of sales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: #revenue": {
+      "main": [
+        [
+          {
+            "node": "Audit: pipeline review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email: head of sales": {
+      "main": [
+        [
+          {
+            "node": "Audit: pipeline review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "SRAErrorHandler01"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "AI Sales & RevOps Autopilot"
+    }
+  ]
+}

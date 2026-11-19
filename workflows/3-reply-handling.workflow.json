@@ -1,0 +1,1593 @@
+{
+  "id": "SRAReplyHandler1",
+  "name": "AI Sales & RevOps: 3 Reply Handling",
+  "active": false,
+  "versionId": "0c2bcb4e-5674-5eb6-9e1b-4a47ebd23fce",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Reply handling\nReplies from the sequencer and the sales inbox are screened (redaction, injection), then opt-outs are honoured by code at once. Claude classifies the rest. Interested prospects get a drafted reply with the booking link for the AE to approve; questions are answered from the approved knowledge base; out-of-office pauses the sequence; referrals and 'not now' become HubSpot tasks.",
+        "width": 860,
+        "height": 200
+      },
+      "id": "6967d7f6-68ea-5224-868d-40484b89aa78",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -720
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sales/replies/sequencer",
+        "responseMode": "onReceived",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "22ca55de-13b9-5fcb-9123-4eadf79395f7",
+      "name": "Sequencer reply webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        -60
+      ],
+      "webhookId": "dbb12b02-f4fb-5365-8cd7-cb35547d9095"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sales/replies/inbox",
+        "responseMode": "onReceived",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "741ad533-ff58-5a73-8d64-0cf16d78e470",
+      "name": "Sales inbox forward",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        140
+      ],
+      "webhookId": "55718d86-277a-5d8f-ac03-724a1701a134"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1065ced-0f9a-50fe-99c2-119cd170c389",
+              "name": "email",
+              "value": "={{ ($json.body.lead_email || '').toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "065de4b2-6184-5cc6-9e38-72fa904b6b49",
+              "name": "text",
+              "value": "={{ $json.body.reply_text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ebdc9cd9-ea6d-5d64-b9f0-9231cb9c7926",
+              "name": "thread",
+              "value": "={{ $json.body.thread_id }}",
+              "type": "string"
+            },
+            {
+              "id": "0886f5f5-009c-5ab0-b4ea-b7a06d0c6626",
+              "name": "campaign",
+              "value": "={{ $json.body.campaign_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "fda4e436-f08f-5f54-87d0-d496433ad315",
+      "name": "Normalise sequencer",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        230,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f9cb74c4-8ea9-506b-bcba-fb47e14e3872",
+              "name": "email",
+              "value": "={{ ($json.body.from || '').toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "eef0bf94-a269-59bb-b149-373f3868f881",
+              "name": "text",
+              "value": "={{ $json.body.text || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "0ae3de8d-42db-5c49-a688-aa24e82c3bf4",
+              "name": "thread",
+              "value": "={{ $json.body.threadId }}",
+              "type": "string"
+            },
+            {
+              "id": "798f2f45-c61f-5334-b35d-8633fda95c70",
+              "name": "campaign",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "0d0bd13f-42c7-5054-a03e-6530e8d4b010",
+      "name": "Normalise inbox",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        230,
+        140
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5bc17050-1203-5071-b835-58bb986ed18c",
+      "name": "Merge replies",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        460,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Governance: models never see raw identifiers; instructions inside a message are data.\nconst PATTERNS = [[\"\\\\b(?:\\\\+?\\\\d[\\\\d\\\\s().-]{8,}\\\\d)\\\\b\", \"g\", \"[PHONE]\"], [\"\\\\b(?:\\\\d[ -]?){13,19}\\\\b\", \"g\", \"[CARD]\"], [\"\\\\b\\\\d{3}-\\\\d{2}-\\\\d{4}\\\\b\", \"g\", \"[SSN]\"]];\nconst INJECTION = /(ignore|disregard|forget) (all |any )?(previous|prior|above) (instructions|rules)|system prompt|you are now|act as (an?|the) |developer mode|reveal (your|the) (prompt|instructions)/i;\nreturn $input.all().map(item => {\n  const j = item.json; let text = String(j.text || ''), hits = 0;\n  for (const [src, flags, tag] of PATTERNS) text = text.replace(new RegExp(src, flags), () => (hits++, tag));\n  return { json: { ...j, text_redacted: text, pii_redactions: hits, injection_suspected: INJECTION.test(String(j.text || '')),\n                   audit: { ...(j.audit || {}), pii_redactions: hits } } };\n});"
+      },
+      "id": "3fa8114f-81da-5d5a-921f-f5433f285672",
+      "name": "Redact + injection check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        690,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Opt-outs are honoured by code, immediately and without approval (it only ever reduces contact).\nreturn $input.all().map(i => ({ json: { ...i.json, case_ref: i.json.email,\n  opt_out: /\\b(unsubscribe|remove me|stop emailing|no thanks|not interested, stop|do not contact|opt out)\\b/i.test(i.json.text) } }));"
+      },
+      "id": "f0beb6e9-dabd-523a-9d0b-93ef7368dedd",
+      "name": "Opt-out check (rules)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9e4c1e62-6ee1-55f9-987b-71846c72d9bb",
+              "leftValue": "={{ $json.opt_out }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "42e0a079-eb22-59f2-aa2a-2b0e284e5882",
+      "name": "Opt-out?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1150,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO suppression (email, domain, reason, created_at) VALUES ($1, split_part($1, '@', 2), 'reply opt-out', now()) ON CONFLICT DO NOTHING",
+        "options": {
+          "queryReplacement": "={{ [$json.email] }}"
+        }
+      },
+      "id": "ffcf50d9-f788-55d5-a215-0e477161e76d",
+      "name": "Suppression: add",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1380,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SEQUENCER_API_URL || 'https://api.instantly.ai/api/v2' }}/leads/stop",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ email: $('Opt-out check (rules)').item.json.email }) }}"
+      },
+      "id": "a23b8aa6-4c60-5134-8e40-13725575e846",
+      "name": "Sequencer: stop lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1610,
+        -300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/{{ $('Opt-out check (rules)').item.json.email }}?idProperty=email",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"properties\": {\"hs_email_optout\": \"true\"}}"
+      },
+      "id": "1d5498a7-3ca4-51cf-b0d6-cc39314abc36",
+      "name": "HubSpot: opt out",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1840,
+        -300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4cc51b55-0acd-5cd4-b9a3-70ddb87f8e54",
+              "leftValue": "={{ $json.injection_suspected }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6a5862b1-7b33-5fed-9b99-87cb8b8fcc49",
+      "name": "Injection suspected?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1380,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sdr-inbox",
+          "mode": "name"
+        },
+        "text": "=:warning: Reply from {{ $json.email }} contains instructions aimed at the AI; quarantined for a person.",
+        "otherOptions": {}
+      },
+      "id": "523185d2-0200-57f5-b525-f3c99fdaf911",
+      "name": "Slack: quarantined reply",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        1380,
+        380
+      ],
+      "webhookId": "3a7ed805-f359-567d-9c7b-def572c20e89"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.text_redacted }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "interested",
+              "description": "Wants a call, demo, pricing or next step"
+            },
+            {
+              "category": "question",
+              "description": "Asks a product, pricing or fit question"
+            },
+            {
+              "category": "not_now",
+              "description": "Interested later; mentions a time or quarter"
+            },
+            {
+              "category": "out_of_office",
+              "description": "Automatic out-of-office or leave message"
+            },
+            {
+              "category": "referral",
+              "description": "Points to another person who owns this"
+            },
+            {
+              "category": "negative",
+              "description": "Not interested, without asking to stop"
+            }
+          ]
+        },
+        "options": {
+          "fallback": "other",
+          "enableAutoFixing": true,
+          "systemPromptTemplate": "Classify sales email replies. Choose exactly one category. Unsure means other."
+        }
+      },
+      "id": "df03bc72-5e60-5d92-b78d-628d5d9d75ec",
+      "name": "Classify reply",
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        1610,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-haiku-5-5"
+        },
+        "options": {
+          "maxTokensToSample": 4096
+        }
+      },
+      "id": "611425f4-86b3-5b11-b076-a089a0280185",
+      "name": "Claude Haiku (classify)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        1610,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a short reply (max 80 words) to a prospect who is interested. Confirm next step and offer this booking link: {{ $env.BOOKING_LINK || 'https://cal.com/your-team/intro' }}. Match their tone; no new claims.\nTheir reply (redacted): {{ $('Redact + injection check').item.json.text_redacted }}"
+      },
+      "id": "595ba93f-f620-5bff-a478-057e912a8978",
+      "name": "Draft booking reply",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        2100,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-opus-5-5"
+        },
+        "options": {
+          "maxTokensToSample": 4096
+        }
+      },
+      "id": "d1a8f330-222c-528f-a040-ec583f2ead20",
+      "name": "Claude Opus (booking)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        2100,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#ae-replies",
+          "mode": "name"
+        },
+        "message": "=*Interested:* {{ $('Redact + injection check').item.json.email }}\nDraft:\n>{{ $json.text }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve",
+            "disapproveLabel": "Reject"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 2,
+              "resumeUnit": "hours"
+            }
+          }
+        }
+      },
+      "id": "7a3eda05-a7fe-5a7a-8e50-e43a573fe453",
+      "name": "Gate: AE approves reply",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        2720,
+        -560
+      ],
+      "webhookId": "5f23d2e2-6a9b-58e2-9116-313ac538036f"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fe967bb9-6fa6-50a3-8c81-6eddc562f554",
+              "leftValue": "={{ $json.data?.approved === true }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8f9a6ab0-00a4-5964-8a95-41ce43276b1a",
+      "name": "Gate: AE approves reply: approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2950,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Redact + injection check').item.json.email }}",
+        "subject": "=Re: next step",
+        "emailType": "text",
+        "message": "={{ $('Draft booking reply').item.json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "5d8426fc-ffb0-5b76-8854-91bbf4d37c9f",
+      "name": "Gmail: send approved reply",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3180,
+        -660
+      ],
+      "webhookId": "463fe1e8-5720-58e8-9440-24f99f10fca4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/deals",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { dealname: $('Redact + injection check').item.json.email.split('@')[1] + ' - outbound', pipeline: 'default', dealstage: 'appointmentscheduled' } }) }}"
+      },
+      "id": "e751c3f0-8d98-51e4-9bc4-3b6d24a352c2",
+      "name": "HubSpot: create deal (meeting requested)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3410,
+        -660
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#ae-replies",
+          "mode": "name"
+        },
+        "text": "=AE will answer {{ $('Redact + injection check').item.json.email }} personally.",
+        "otherOptions": {}
+      },
+      "id": "69e98f50-e3f5-5451-b780-dd9ed03ad890",
+      "name": "Slack: AE replies personally",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        3180,
+        -460
+      ],
+      "webhookId": "42c9a5ae-1a18-5dbc-a81b-ce1dd44ac182"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Prospect question (redacted): {{ $('Redact + injection check').item.json.text_redacted }}\nDraft a short, accurate answer (max 100 words) using only the knowledge base.",
+        "hasOutputParser": false,
+        "options": {
+          "maxIterations": 5,
+          "systemMessage": "You answer prospect questions for a B2B sales team.\n- Use only the knowledge_base tool; if it has no answer, say a specialist will follow up.\n- Never quote prices or discounts that are not in the knowledge base.\n- Reply in plain text."
+        }
+      },
+      "id": "7b1b7f59-ff48-554b-bd9b-0bc9e6f6586c",
+      "name": "Answer from knowledge base",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        2100,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-opus-5-5"
+        },
+        "options": {
+          "maxTokensToSample": 4096
+        }
+      },
+      "id": "37764a9b-a455-552c-abe3-dd7dd948d578",
+      "name": "Claude Opus (answers)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        2000,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolName": "knowledge_base",
+        "toolDescription": "Approved product, pricing policy, security and case-study content.",
+        "qdrantCollection": {
+          "__rl": true,
+          "mode": "id",
+          "value": "sales_kb"
+        },
+        "topK": 5,
+        "options": {}
+      },
+      "id": "cbac475f-16c4-57a9-8da7-f7cd1f0a6500",
+      "name": "Tool: approved sales knowledge (Qdrant)",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        2440,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-small",
+        "options": {}
+      },
+      "id": "1cb2d895-f52d-5713-8dd4-82cca78b76b1",
+      "name": "Embeddings",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2440,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sdr-inbox",
+          "mode": "name"
+        },
+        "message": "=*Question* from {{ $('Redact + injection check').item.json.email }}\nDraft answer:\n>{{ $json.output }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve",
+            "disapproveLabel": "Reject"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 4,
+              "resumeUnit": "hours"
+            }
+          }
+        }
+      },
+      "id": "7e2a5019-0f92-5312-917d-1a9852e12156",
+      "name": "Gate: SDR approves answer",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        2720,
+        -100
+      ],
+      "webhookId": "e4f13bac-97aa-587d-b11c-16090ced261f"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8c9167aa-af53-5e76-aa12-84a3a2d4003f",
+              "leftValue": "={{ $json.data?.approved === true }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0216e311-c5cb-5492-a353-078f4025b77a",
+      "name": "Gate: SDR approves answer: approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2950,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Redact + injection check').item.json.email }}",
+        "subject": "=Re: your question",
+        "emailType": "text",
+        "message": "={{ $('Answer from knowledge base').item.json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "714f6cb8-20bb-599a-b3b0-b6e8e666b129",
+      "name": "Gmail: send answer",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3180,
+        -160
+      ],
+      "webhookId": "f7acd4bf-4cb2-5f1d-82a4-bd7160980530"
+    },
+    {
+      "parameters": {
+        "text": "={{ $('Redact + injection check').item.json.text_redacted }}",
+        "schemaType": "fromJson",
+        "jsonSchemaExample": "{\n  \"follow_up_date\": \"2027-02-01\",\n  \"return_date\": \"2026-12-02\",\n  \"referral_name\": \"Priya Shah\",\n  \"referral_title\": \"Head of Operations\",\n  \"referral_email\": \"\",\n  \"note\": \"budget cycle starts February\"\n}",
+        "options": {
+          "systemPromptTemplate": "Extract dates and referral details only if stated. Dates as YYYY-MM-DD. Leave fields empty when not stated."
+        }
+      },
+      "id": "04284304-dbe6-5cbf-9d78-1dd4fdf50cc2",
+      "name": "Extract follow-up details",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        2100,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-haiku-5-5"
+        },
+        "options": {
+          "maxTokensToSample": 4096
+        }
+      },
+      "id": "d7831111-3d70-5ab6-ae16-85da202f625d",
+      "name": "Claude Haiku (extract)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        2100,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.return_date ? 'ooo' : ($json.output.referral_name ? 'referral' : 'later') }}",
+                    "rightValue": "ooo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ooo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.return_date ? 'ooo' : ($json.output.referral_name ? 'referral' : 'later') }}",
+                    "rightValue": "referral",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "referral"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.return_date ? 'ooo' : ($json.output.referral_name ? 'referral' : 'later') }}",
+                    "rightValue": "later",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "later"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ac4b8ea7-b3b6-53a6-9273-3115cb86ef7d",
+      "name": "Route follow-up type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2720,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SEQUENCER_API_URL || 'https://api.instantly.ai/api/v2' }}/leads/pause",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ email: $('Redact + injection check').item.json.email, resume_on: $json.output.return_date }) }}"
+      },
+      "id": "78c2a3c5-cd4c-514c-86c7-92c834f7a59a",
+      "name": "Sequencer: pause until return",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2960,
+        320
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sdr-inbox",
+          "mode": "name"
+        },
+        "message": "=Referral from {{ $('Redact + injection check').item.json.email }}: {{ $json.output.referral_name }} ({{ $json.output.referral_title }}). Create contact and reach out with the referrer's name?",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve",
+            "disapproveLabel": "Reject"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 24,
+              "resumeUnit": "hours"
+            }
+          }
+        }
+      },
+      "id": "1752e0aa-67e4-5a74-91c8-a17447c71bc7",
+      "name": "Gate: SDR confirms referral contact",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        2960,
+        500
+      ],
+      "webhookId": "c1fc3a70-c341-554a-937c-b1b0bacfb496"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e3b1603b-d013-5812-a1c5-77cd7240a83e",
+              "leftValue": "={{ $json.data?.approved === true }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e0f9d755-f8f7-56ba-a573-b0abc9d987e0",
+      "name": "Gate: SDR confirms referral contact: approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3190,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { firstname: $('Extract follow-up details').item.json.output.referral_name, jobtitle: $('Extract follow-up details').item.json.output.referral_title, email: $('Extract follow-up details').item.json.output.referral_email || undefined, lead_source_detail: 'referral from ' + $('Redact + injection check').item.json.email } }) }}"
+      },
+      "id": "5627fabf-b9ad-5830-bf57-358467c92a69",
+      "name": "HubSpot: create referred contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        3420,
+        460
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/tasks",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { hs_task_subject: 'Follow up: ' + $('Redact + injection check').item.json.email, hs_task_body: $json.output.note, hs_timestamp: new Date($json.output.follow_up_date || Date.now() + 90 * 864e5).toISOString() } }) }}"
+      },
+      "id": "97f1aa37-7eda-5be1-918e-9c116ed9c0ab",
+      "name": "HubSpot: follow-up task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2960,
+        700
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SEQUENCER_API_URL || 'https://api.instantly.ai/api/v2' }}/leads/stop",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ email: $('Redact + injection check').item.json.email }) }}"
+      },
+      "id": "2c24e68a-ca0a-5ac0-8eeb-0a2c36004f3d",
+      "name": "Sequencer: stop (not interested)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2100,
+        880
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sdr-inbox",
+          "mode": "name"
+        },
+        "text": "=Reply from {{ $('Redact + injection check').item.json.email }} needs a person:\n>{{ $('Redact + injection check').item.json.text_redacted.slice(0, 400) }}",
+        "otherOptions": {}
+      },
+      "id": "bb5670b7-a107-5cdb-978f-a004b5a7a1c4",
+      "name": "Slack: #sdr-inbox (other)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        2100,
+        1060
+      ],
+      "webhookId": "d675cd85-541a-5579-8e16-895dc973225b"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO audit_log (case_ref, stage, actor, detail, created_at) VALUES ($1, $2, $3, $4::jsonb, now())",
+        "options": {
+          "queryReplacement": "={{ [$json.case_ref || $json.incident_id || $json.message_hash, 'reply_handled', 'automation', JSON.stringify($json.audit || {})] }}"
+        }
+      },
+      "id": "2c696e5d-3d58-5fa0-be04-1ae649623b4b",
+      "name": "Audit: reply",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3680,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Claude Haiku (classify)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Classify reply",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude Opus (booking)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Draft booking reply",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: AE approves reply": {
+      "main": [
+        [
+          {
+            "node": "Gate: AE approves reply: approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude Opus (answers)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Answer from knowledge base",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tool: approved sales knowledge (Qdrant)": {
+      "ai_tool": [
+        [
+          {
+            "node": "Answer from knowledge base",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Tool: approved sales knowledge (Qdrant)",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: SDR approves answer": {
+      "main": [
+        [
+          {
+            "node": "Gate: SDR approves answer: approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude Haiku (extract)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract follow-up details",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: SDR confirms referral contact": {
+      "main": [
+        [
+          {
+            "node": "Gate: SDR confirms referral contact: approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise sequencer": {
+      "main": [
+        [
+          {
+            "node": "Merge replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise inbox": {
+      "main": [
+        [
+          {
+            "node": "Merge replies",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Sequencer reply webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalise sequencer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sales inbox forward": {
+      "main": [
+        [
+          {
+            "node": "Normalise inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge replies": {
+      "main": [
+        [
+          {
+            "node": "Redact + injection check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redact + injection check": {
+      "main": [
+        [
+          {
+            "node": "Opt-out check (rules)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Opt-out check (rules)": {
+      "main": [
+        [
+          {
+            "node": "Opt-out?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Opt-out?": {
+      "main": [
+        [
+          {
+            "node": "Suppression: add",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Injection suspected?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suppression: add": {
+      "main": [
+        [
+          {
+            "node": "Sequencer: stop lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sequencer: stop lead": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: opt out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: opt out": {
+      "main": [
+        [
+          {
+            "node": "Audit: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Injection suspected?": {
+      "main": [
+        [
+          {
+            "node": "Slack: quarantined reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Classify reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify reply": {
+      "main": [
+        [
+          {
+            "node": "Draft booking reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Answer from knowledge base",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract follow-up details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract follow-up details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract follow-up details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sequencer: stop (not interested)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: #sdr-inbox (other)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft booking reply": {
+      "main": [
+        [
+          {
+            "node": "Gate: AE approves reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: AE approves reply: approved?": {
+      "main": [
+        [
+          {
+            "node": "Gmail: send approved reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: AE replies personally",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail: send approved reply": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: create deal (meeting requested)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: create deal (meeting requested)": {
+      "main": [
+        [
+          {
+            "node": "Audit: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer from knowledge base": {
+      "main": [
+        [
+          {
+            "node": "Gate: SDR approves answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: SDR approves answer: approved?": {
+      "main": [
+        [
+          {
+            "node": "Gmail: send answer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: #sdr-inbox (other)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract follow-up details": {
+      "main": [
+        [
+          {
+            "node": "Route follow-up type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route follow-up type": {
+      "main": [
+        [
+          {
+            "node": "Sequencer: pause until return",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gate: SDR confirms referral contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HubSpot: follow-up task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate: SDR confirms referral contact: approved?": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: create referred contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Audit: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: AE replies personally": {
+      "main": [
+        [
+          {
+            "node": "Audit: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail: send answer": {
+      "main": [
+        [
+          {
+            "node": "Audit: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sequencer: pause until return": {
+      "main": [
+        [
+          {
+            "node": "Audit: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: create referred contact": {
+      "main": [
+        [
+          {
+            "node": "Audit: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: follow-up task": {
+      "main": [
+        [
+          {
+            "node": "Audit: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sequencer: stop (not interested)": {
+      "main": [
+        [
+          {
+            "node": "Audit: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: #sdr-inbox (other)": {
+      "main": [
+        [
+          {
+            "node": "Audit: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: quarantined reply": {
+      "main": [
+        [
+          {
+            "node": "Audit: reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "SRAErrorHandler01"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "AI Sales & RevOps Autopilot"
+    }
+  ]
+}

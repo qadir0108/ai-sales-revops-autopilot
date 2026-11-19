@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130.0 -190 1500 600" width="1500" height="600" font-family="Segoe UI, Arial, sans-serif"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dee2e6"/></pattern></defs><rect x="130.0" y="-190" width="1500" height="600" fill="#fafbfc"/><rect x="130.0" y="-190" width="1500" height="600" fill="url(#dots)"/><rect x="-200" y="-480" width="800" height="170" rx="6" fill="#fff5d6" stroke="#f0d78c"/>
+<text x="-188" y="-454" font-size="15" font-weight="700" fill="#3d3a2a">Weekly pipeline review</text>
+<text x="-188" y="-430" font-size="12.5" font-weight="400" fill="#3d3a2a">Monday 07:00: open deals from HubSpot and funnel numbers from the audit log. Pipeline maths (coverage,</text>
+<text x="-188" y="-414" font-size="12.5" font-weight="400" fill="#3d3a2a">weighted forecast, stalled deals, conversion by source) is code; Claude writes the narrative and three</text>
+<text x="-188" y="-398" font-size="12.5" font-weight="400" fill="#3d3a2a">actions for the sales meeting.</text>
+<path d="M960.0,220 C960.0,160 1070.0,160 1070.0,100" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="960.0" y="212" font-size="10.5" fill="#7048e8" text-anchor="middle">model</text>
+<path d="M100,50.0 C165.0,50.0 165.0,-70.0 230,-70.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M221,-75.0 L230,-70.0 L221,-65.0 z" fill="#8f99a8"/>
+<path d="M100,50.0 C165.0,50.0 165.0,170.0 230,170.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M221,165.0 L230,170.0 L221,175.0 z" fill="#8f99a8"/>
+<path d="M330,-70.0 C395.0,-70.0 395.0,33.333333333333336 460,33.333333333333336" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M451,28.333333333333336 L460,33.333333333333336 L451,38.333333333333336 z" fill="#8f99a8"/>
+<path d="M330,170.0 C395.0,170.0 395.0,66.66666666666667 460,66.66666666666667" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M451,61.66666666666667 L460,66.66666666666667 L451,71.66666666666667 z" fill="#8f99a8"/>
+<path d="M560,50.0 C625.0,50.0 625.0,50.0 690,50.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M681,45.0 L690,50.0 L681,55.0 z" fill="#8f99a8"/>
+<path d="M790,50.0 C855.0,50.0 855.0,50.0 920,50.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M911,45.0 L920,50.0 L911,55.0 z" fill="#8f99a8"/>
+<path d="M1220,50.0 C1280,50.0 1200,-50.0 1260,-50.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1251,-55.0 L1260,-50.0 L1251,-45.0 z" fill="#8f99a8"/>
+<path d="M1220,50.0 C1280,50.0 1200,150.0 1260,150.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1251,145.0 L1260,150.0 L1251,155.0 z" fill="#8f99a8"/>
+<path d="M1360,-50.0 C1425.0,-50.0 1425.0,50.0 1490,50.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1481,45.0 L1490,50.0 L1481,55.0 z" fill="#8f99a8"/>
+<path d="M1360,150.0 C1425.0,150.0 1425.0,50.0 1490,50.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1481,45.0 L1490,50.0 L1481,55.0 z" fill="#8f99a8"/>
+<rect x="0" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<path d="M2,40 L-14,50 L2,60" fill="#e8590c"/>
+<text x="50.0" y="57.0" font-size="19" font-weight="700" fill="#e8590c" text-anchor="middle">CRON</text>
+<text x="50.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Mondays 07:00</text>
+<rect x="230" y="-120" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="280.0" y="-63.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="280.0" y="2" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: open deals</text>
+<text x="280.0" y="21" font-size="11.5" fill="#6a737d" text-anchor="middle">POST</text>
+<rect x="230" y="120" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="280.0" y="177.0" font-size="19" font-weight="700" fill="#1864ab" text-anchor="middle">PG</text>
+<text x="280.0" y="242" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Funnel last 7 days</text>
+<rect x="460" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="510.0" y="57.0" font-size="19" font-weight="700" fill="#0c8599" text-anchor="middle">MRG</text>
+<text x="510.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Both datasets</text>
+<rect x="690" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="740.0" y="57.0" font-size="19" font-weight="700" fill="#f08c00" text-anchor="middle">{ }</text>
+<text x="740.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Pipeline maths</text>
+<rect x="920" y="0" width="300" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="936" y="30" font-size="13" font-weight="700" fill="#7048e8">LLM</text>
+<text x="936" y="54" font-size="14" font-weight="600" fill="#1f2328">Write pipeline review</text>
+<circle cx="960" cy="260" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="960" y="266" font-size="15" font-weight="700" fill="#c96442" text-anchor="middle">A\</text>
+<text x="960.0" y="320" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Claude Opus</text>
+<text x="960.0" y="337" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(review)</text>
+<text x="960.0" y="356" font-size="11.5" fill="#6a737d" text-anchor="middle">claude-opus-5-5</text>
+<rect x="1260" y="-100" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1310.0" y="-43.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<text x="1310.0" y="22" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: #revenue</text>
+<text x="1310.0" y="41" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
+<rect x="1260" y="100" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1310.0" y="157.0" font-size="15" font-weight="700" fill="#c92a2a" text-anchor="middle">GMAIL</text>
+<text x="1310.0" y="222" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Email: head of</text>
+<text x="1310.0" y="239" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">sales</text>
+<rect x="1490" y="0" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1540.0" y="57.0" font-size="19" font-weight="700" fill="#1864ab" text-anchor="middle">PG</text>
+<text x="1540.0" y="122" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Audit: pipeline</text>
+<text x="1540.0" y="139" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">review</text><text x="144.0" y="396" font-size="13" fill="#868e96">Section 2 of 2</text></svg>

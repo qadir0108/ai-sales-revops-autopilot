@@ -1,0 +1,257 @@
+<!doctype html><html><head><meta charset='utf-8'><title>AI Sales &amp; RevOps Autopilot</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", system-ui, sans-serif; color: #1f2937; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+h1 { font-size: 26pt; margin: 0 0 6pt; color: #0f172a; letter-spacing: -0.5px; }
+h2 { font-size: 16pt; color: #0f766e; margin: 22pt 0 8pt; border-bottom: 2px solid #ccebe6; padding-bottom: 4pt; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #0f172a; margin: 14pt 0 5pt; page-break-after: avoid; }
+p { margin: 0 0 7pt; }
+code { font-family: Consolas, monospace; font-size: 9pt; background: #f1f5f9; padding: 0 3px; border-radius: 3px; }
+pre { font-family: Consolas, monospace; font-size: 8.4pt; background: #0f172a; color: #e2e8f0; padding: 9pt 11pt; border-radius: 6px; white-space: pre-wrap; page-break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.2pt; page-break-inside: auto; }
+th { background: #0f766e; color: #fff; text-align: left; padding: 5pt 6pt; font-weight: 600; }
+td { border-bottom: 1px solid #e5e7eb; padding: 4pt 6pt; vertical-align: top; }
+tr { page-break-inside: avoid; }
+td.num { text-align: right; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+.cover .kicker { color: #0f766e; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 10pt; }
+.cover .sub { font-size: 13pt; color: #475569; margin-bottom: 26pt; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10pt; margin: 14pt 0 26pt; }
+.stat { background: #ecfdf5; border: 1px solid #99d5c9; border-radius: 8px; padding: 12pt; }
+.stat b { display: block; font-size: 22pt; color: #0f766e; line-height: 1.1; }
+.stat span { font-size: 9pt; color: #334155; }
+.meta { color: #475569; font-size: 10pt; }
+.box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 9pt 11pt; margin: 8pt 0; page-break-inside: avoid; }
+.box.ok { background: #f0fdf4; border-color: #86efac; }
+.box.warn { background: #fffbeb; border-color: #fcd34d; }
+figure { margin: 8pt 0 12pt; page-break-inside: avoid; }
+figure img { width: 100%; border-radius: 6px; border: 1px solid #334155; }
+figcaption { font-size: 8.8pt; color: #64748b; margin-top: 3pt; }
+.arch { display: grid; grid-template-columns: 1.1fr 1.6fr 1.3fr; gap: 10pt; align-items: stretch; margin: 10pt 0; page-break-inside: avoid; }
+.col { border-radius: 8px; padding: 8pt; }
+.col h4 { margin: 0 0 6pt; font-size: 10pt; text-transform: uppercase; letter-spacing: 1px; }
+.chip { display: block; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4pt 6pt; margin: 4pt 0; font-size: 9pt; }
+.c1 { background: #fff1f2; } .c1 h4 { color: #be123c; }
+.c2 { background: #ecfdf5; } .c2 h4 { color: #0f766e; }
+.c3 { background: #eff6ff; } .c3 h4 { color: #1d4ed8; }
+.lane { border-left: 4px solid #0f766e; padding-left: 9pt; margin: 8pt 0 12pt; page-break-inside: avoid; }
+.pill { display: inline-block; font-size: 8pt; padding: 1pt 6pt; border-radius: 99px; background: #e2e8f0; margin-right: 3pt; }
+.pill.ai { background: #fde68a; } .pill.human { background: #bfdbfe; } .pill.code { background: #bbf7d0; }
+.small { font-size: 8.6pt; }
+.pb { page-break-before: always; }
+
+.gate { background:#eff6ff; } .pill.gov { background:#fecaca; }
+
+@page wide { size: A4 landscape; margin: 9mm 10mm; }
+section.wide { page: wide; break-before: page; break-after: page; }
+section.wide img { width: 100%; border: 1px solid #d0d7de; border-radius: 4px; }
+.wide-h { font-weight: 700; color: #0f766e; font-size: 11pt; margin-bottom: 4pt; }
+.wide-c { font-size: 8.5pt; color: #57606a; margin-top: 3pt; }
+ol { margin: 0 0 8pt 16pt; padding: 0; } li { margin-bottom: 3pt; }
+figure img[src$='.svg'] { width: 100%; }
+table.small td { font-size: 8.4pt; padding: 2pt 5pt; }
+</style></head><body><div class="cover"><div class="kicker">Design document · n8n + Claude · HubSpot · B2B lead generation and sales</div><h1>AI Sales &amp; RevOps Autopilot</h1>
+<div class="sub">Inbound qualification, researched outbound, reply handling, meeting prep and pipeline review, with compliance built in and people approving every customer-facing step.</div>
+<div class="stats"><div class="stat"><b>6</b><span>n8n workflows</span></div><div class="stat"><b>131</b><span>nodes</span></div>
+<div class="stat"><b>14</b><span>AI steps (Claude)</span></div><div class="stat"><b>6</b><span>human gates</span></div></div>
+<div class="meta">Kamran Qadir · Software Architect · November 2026<br>Reference design by the author. Job counts from Upwork search on 19 November 2026.</div></div>
+<h2>1. Why this domain</h2>
+<p>Sales and lead-generation automation is the largest AI-automation vertical on Upwork right now. A live count of open jobs on 19 November 2026
+(Upwork search, hourly + fixed-price) gave:</p>
+<table><tr><th>Search on Upwork</th><th>Open jobs</th></tr>
+<tr><td>AI automation + lead generation / sales</td><td class=num><b>1,530</b></td></tr>
+<tr><td>AI customer-support chatbot automation</td><td class=num>1,243</td></tr>
+<tr><td>AI automation + marketing content</td><td class=num>875</td></tr>
+<tr><td>AI automation + e-commerce / Shopify</td><td class=num>833</td></tr>
+<tr><td>HubSpot + AI automation</td><td class=num>528</td></tr>
+<tr><td>AI automation + healthcare</td><td class=num>516</td></tr>
+<tr><td>AI voice agents</td><td class=num>571</td></tr>
+<tr><td>GTM engineer</td><td class=num>283</td></tr></table>
+<p>Upwork's own In-Demand Skills 2026 report shows AI integration up 178% year on year and AI chatbot development up 71%. Its Future Workforce
+Index notes that complex AI work earns about 45% more per contract than simple generative work. The work buyers post is "GTM engineering":
+enrichment, qualification, personalised outbound, reply handling and CRM hygiene, usually on HubSpot with n8n.</p>
+<h2>2. The problem</h2>
+<ul><li>Inbound leads wait hours for a reply; hot leads go cold.</li>
+<li>Outbound is either generic (low reply rates, domain damage) or hand-researched (slow and expensive).</li>
+<li>Replies pile up: opt-outs are missed, which is a compliance risk; interested prospects wait.</li>
+<li>CRM data is stale because nobody updates deals after calls; the forecast is guesswork.</li></ul>
+<h2>3. The outcome</h2>
+<p>Six n8n workflows run the revenue engine end to end with Claude doing the research, writing and classification, and people approving every
+customer-facing email, every outbound batch and every deal change. Opt-outs are the one thing automated without approval, because honouring
+them only ever reduces contact.</p>
+<table><tr><th>Measure</th><th>Typical today</th><th>Target</th></tr>
+<tr><td>Inbound speed to lead</td><td>hours</td><td>under 5 minutes for hot leads (AE alert + approved reply)</td></tr>
+<tr><td>Outbound personalisation</td><td>template or manual research</td><td>one verified, sourced reason per email; SDR approves the batch</td></tr>
+<tr><td>Opt-outs honoured</td><td>manual, sometimes missed</td><td>immediately, by code, across sequencer, CRM and suppression list</td></tr>
+<tr><td>CRM after calls</td><td>often not updated</td><td>summary, tasks and a proposed diff after every call; AE confirms</td></tr></table>
+<h2>4. Stack</h2>
+<table><tr><th>Need</th><th>Tool</th></tr>
+<tr><td>CRM</td><td>HubSpot (contacts, deals, meetings, notes, tasks) through n8n's HubSpot app-token credential</td></tr>
+<tr><td>Enrichment</td><td>Apollo-style people/company match API (<code>ENRICHMENT_API_URL</code>)</td></tr>
+<tr><td>Sending outbound</td><td>Sequencer API (Instantly / Smartlead style, <code>SEQUENCER_API_URL</code>) with warmed domains and its own daily limits</td></tr>
+<tr><td>Replies and inbound email</td><td>Gmail (sales inbox) and the sequencer's reply webhook</td></tr>
+<tr><td>Compliance and audit</td><td>Postgres: <code>suppression</code> table and <code>audit_log</code></td></tr>
+<tr><td>AI</td><td>Claude Opus for research, qualification and writing; Claude Haiku for reply classification; Qdrant for approved sales knowledge</td></tr></table>
+<h2 class="pb">Solution architecture</h2><figure><img src="images/arch-00-sales-revops.svg" ><figcaption>Figure 1. Solution architecture generated from the workflow JSON: inputs on the left, workflows in the middle, systems on the right; Claude above, human gates and audit below.</figcaption></figure><table><tr><th>Workflow</th><th>Trigger</th><th>Nodes</th><th>AI</th><th>Gates</th><th>n8n id</th></tr><tr><td><b>1 Inbound Lead Qualification</b></td><td>Web form, LinkedIn, chat webhooks</td><td class=num>34</td><td class=num>2</td><td class=num>1</td><td><code>SRAInboundLead01</code></td></tr>
+<tr><td><b>2 Outbound Research &amp; Personalised Sequences</b></td><td>Weekdays 07:00</td><td class=num>22</td><td class=num>4</td><td class=num>1</td><td><code>SRAOutboundSeq01</code></td></tr>
+<tr><td><b>3 Reply Handling</b></td><td>Sequencer + inbox webhooks</td><td class=num>40</td><td class=num>5</td><td class=num>3</td><td><code>SRAReplyHandler1</code></td></tr>
+<tr><td><b>4 Meeting Prep &amp; CRM Update</b></td><td>Every 30 min + transcript webhook</td><td class=num>21</td><td class=num>2</td><td class=num>1</td><td><code>SRAMeetingPrep01</code></td></tr>
+<tr><td><b>5 Weekly Pipeline Review</b></td><td>Mondays 07:00</td><td class=num>10</td><td class=num>1</td><td class=num>0</td><td><code>SRAPipelineRev01</code></td></tr>
+<tr><td><b>6 Error Handler</b></td><td>Any workflow error</td><td class=num>4</td><td class=num>0</td><td class=num>0</td><td><code>SRAErrorHandler01</code></td></tr></table><h2 class="pb">Workflow 1: Inbound Lead Qualification</h2><p>Turns website, LinkedIn Lead Gen and chat leads into qualified, routed HubSpot records in minutes. Code decides the tier; Claude only scores fit and BANT from evidence.</p><figure><img src="images/arch-01-1-inbound-lead-qualification.svg" ><figcaption>Figure 2. Architecture of “1 Inbound Lead Qualification”: 34 nodes, 1 human gate(s); 8 rule and mapping nodes are summarised, not drawn.</figcaption></figure><h3>How it works</h3><ol><li>Three sources are normalised and merged; kill switch <code>SALES_AUTOMATION_PAUSED</code> sends everything to people.</li><li>Email validity and consent are checked in code (EU/UK leads need consent); the Postgres suppression list blocks opted-out people and domains before any enrichment.</li><li>Phone and card numbers are redacted; text that tries to instruct the AI is quarantined.</li><li>Enrichment (title, seniority, company size, industry), then Claude Opus scores fit against the ICP and fills BANT only from evidence.</li><li>Tier rules in code: hot (fit ≥ 0.75, decision maker, 50+ employees), warm, cold, disqualified; personal email addresses are never hot.</li><li>HubSpot upsert. Hot: deal created, AE alerted in Slack with the brief, and a drafted first reply waits for the AE (1 h) unless <code>AUTONOMY_INBOUND_REPLY=auto</code>. Warm: nurture list. Cold: marked with the reason.</li></ol><div class="box warn"><b>Human gates in this workflow:</b> AE approves first reply (#sales-hot). A gate that times out counts as not approved.</div><figure><img src="images/n8n-01-inbound.png" ><figcaption>Figure 3. Overview screenshot from the n8n editor (workflow <code>SRAInboundLead01</code>); red triangles mark nodes waiting for credentials. Readable sections follow.</figcaption></figure><section class="wide"><div class="wide-h">Workflow 1: Inbound Lead Qualification · n8n canvas · Section 1 of 4</div><img src="canvas/wf1-s1.svg"><div class="wide-c">Figure 4. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 1: Inbound Lead Qualification · n8n canvas · Section 2 of 4</div><img src="canvas/wf1-s2.svg"><div class="wide-c">Figure 5. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 1: Inbound Lead Qualification · n8n canvas · Section 3 of 4</div><img src="canvas/wf1-s3.svg"><div class="wide-c">Figure 6. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 1: Inbound Lead Qualification · n8n canvas · Section 4 of 4</div><img src="canvas/wf1-s4.svg"><div class="wide-c">Figure 7. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><h2 class="pb">Workflow 2: Outbound Research &amp; Personalised Sequences</h2><p>Each weekday, researches outbound-ready contacts and writes one personalised, sourced email per person. Nothing is sent until an SDR approves the day's batch.</p><figure><img src="images/arch-02-2-outbound-research-personalised-sequences.svg" ><figcaption>Figure 8. Architecture of “2 Outbound Research &amp; Personalised Sequences”: 22 nodes, 1 human gate(s); 6 rule and mapping nodes are summarised, not drawn.</figcaption></figure><h3>How it works</h3><ol><li>HubSpot search for contacts flagged outbound-ready and not opted out.</li><li>Compliance filter in code: suppression list and domains, no contact in the last 90 days, EU/UK only with a documented legitimate-interest basis, daily cap <code>DAILY_SEND_CAP</code> (default 50).</li><li>Claude research agent with three read-only tools (company website, recent news, CRM history) writes a first line, subject and 90-word email with evidence URLs and a confidence score. Website text is treated as data.</li><li>Claim and content check in code: evidence required, length limit, banned phrases, confidence ≥ 0.5, and an opt-out line added to every email.</li><li>SDR approval gate in <code>#sdr-review</code> (4 h) with counts and samples; approved emails go to the sequencer and HubSpot is updated with the evidence.</li></ol><div class="box warn"><b>Human gates in this workflow:</b> SDR approves today&#x27;s batch (#sdr-review). A gate that times out counts as not approved.</div><figure><img src="images/n8n-02-outbound.png" ><figcaption>Figure 9. Overview screenshot from the n8n editor (workflow <code>SRAOutboundSeq01</code>); red triangles mark nodes waiting for credentials. Readable sections follow.</figcaption></figure><section class="wide"><div class="wide-h">Workflow 2: Outbound Research &amp; Personalised Sequences · n8n canvas · Section 1 of 3</div><img src="canvas/wf2-s1.svg"><div class="wide-c">Figure 10. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 2: Outbound Research &amp; Personalised Sequences · n8n canvas · Section 2 of 3</div><img src="canvas/wf2-s2.svg"><div class="wide-c">Figure 11. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 2: Outbound Research &amp; Personalised Sequences · n8n canvas · Section 3 of 3</div><img src="canvas/wf2-s3.svg"><div class="wide-c">Figure 12. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><h2 class="pb">Workflow 3: Reply Handling</h2><p>Handles every reply from the sequencer and the sales inbox. Opt-outs are honoured immediately by code; everything customer-facing waits for a person.</p><figure><img src="images/arch-03-3-reply-handling.svg" ><figcaption>Figure 13. Architecture of “3 Reply Handling”: 40 nodes, 3 human gate(s); 9 rule and mapping nodes are summarised, not drawn.</figcaption></figure><h3>How it works</h3><ol><li>Replies are merged, redacted and screened for prompt injection.</li><li>Opt-out rules (unsubscribe, remove me, no thanks...) run before any AI: suppression list, sequencer stop and HubSpot opt-out happen at once.</li><li>Claude Haiku classifies the rest: interested, question, not now, out of office, referral, negative, other.</li><li>Interested: Claude drafts a reply with the booking link; the AE approves (2 h) before Gmail sends it and a deal is created.</li><li>Question: an agent answers only from the approved sales knowledge base (Qdrant); the SDR approves before sending; no prices that are not in the knowledge base.</li><li>Out of office pauses the sequence until the return date; referrals create a contact only after the SDR confirms; not-now becomes a dated HubSpot task; negative stops the sequence.</li></ol><div class="box warn"><b>Human gates in this workflow:</b> AE approves reply (#ae-replies); SDR approves answer (#sdr-inbox); SDR confirms referral contact (#sdr-inbox). A gate that times out counts as not approved.</div><figure><img src="images/n8n-03-replies.png" ><figcaption>Figure 14. Overview screenshot from the n8n editor (workflow <code>SRAReplyHandler1</code>); red triangles mark nodes waiting for credentials. Readable sections follow.</figcaption></figure><section class="wide"><div class="wide-h">Workflow 3: Reply Handling · n8n canvas · Section 1 of 9 (row 1, column 1)</div><img src="canvas/wf3-s1.svg"><div class="wide-c">Figure 15. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 3: Reply Handling · n8n canvas · Section 2 of 9 (row 1, column 2)</div><img src="canvas/wf3-s2.svg"><div class="wide-c">Figure 16. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 3: Reply Handling · n8n canvas · Section 3 of 9 (row 1, column 3)</div><img src="canvas/wf3-s3.svg"><div class="wide-c">Figure 17. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 3: Reply Handling · n8n canvas · Section 4 of 9 (row 2, column 1)</div><img src="canvas/wf3-s4.svg"><div class="wide-c">Figure 18. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 3: Reply Handling · n8n canvas · Section 5 of 9 (row 2, column 2)</div><img src="canvas/wf3-s5.svg"><div class="wide-c">Figure 19. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 3: Reply Handling · n8n canvas · Section 6 of 9 (row 2, column 3)</div><img src="canvas/wf3-s6.svg"><div class="wide-c">Figure 20. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 3: Reply Handling · n8n canvas · Section 7 of 9 (row 3, column 1)</div><img src="canvas/wf3-s7.svg"><div class="wide-c">Figure 21. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 3: Reply Handling · n8n canvas · Section 8 of 9 (row 3, column 2)</div><img src="canvas/wf3-s8.svg"><div class="wide-c">Figure 22. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 3: Reply Handling · n8n canvas · Section 9 of 9 (row 3, column 3)</div><img src="canvas/wf3-s9.svg"><div class="wide-c">Figure 23. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><h2 class="pb">Workflow 4: Meeting Prep &amp; CRM Update</h2><p>Gives the AE a one-page brief before every meeting and keeps the CRM current after every call, with the AE confirming any change to the deal.</p><figure><img src="images/arch-04-4-meeting-prep-crm-update.svg" ><figcaption>Figure 24. Architecture of “4 Meeting Prep &amp; CRM Update”: 21 nodes, 1 human gate(s); 5 rule and mapping nodes are summarised, not drawn.</figcaption></figure><h3>How it works</h3><ol><li>Every 30 minutes: HubSpot meetings starting in the next two hours without a brief; account, contacts, deals, emails and notes are pulled and Claude writes the brief to <code>#ae-briefs</code>.</li><li>After a call, the transcript webhook (Gong, Fathom, Zoom...) is redacted; Claude summarises and proposes deal changes with quoted evidence.</li><li>Code computes the exact diff against HubSpot; the note and next-step tasks are always added, but stage, amount and close date change only after the AE approves the diff (24 h).</li></ol><div class="box warn"><b>Human gates in this workflow:</b> AE confirms CRM update (#ae-briefs). A gate that times out counts as not approved.</div><figure><img src="images/n8n-04-meetings.png" ><figcaption>Figure 25. Overview screenshot from the n8n editor (workflow <code>SRAMeetingPrep01</code>); red triangles mark nodes waiting for credentials. Readable sections follow.</figcaption></figure><section class="wide"><div class="wide-h">Workflow 4: Meeting Prep &amp; CRM Update · n8n canvas · Section 1 of 4 (row 1, column 1)</div><img src="canvas/wf4-s1.svg"><div class="wide-c">Figure 26. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 4: Meeting Prep &amp; CRM Update · n8n canvas · Section 2 of 4 (row 1, column 2)</div><img src="canvas/wf4-s2.svg"><div class="wide-c">Figure 27. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 4: Meeting Prep &amp; CRM Update · n8n canvas · Section 3 of 4 (row 2, column 1)</div><img src="canvas/wf4-s3.svg"><div class="wide-c">Figure 28. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 4: Meeting Prep &amp; CRM Update · n8n canvas · Section 4 of 4 (row 2, column 2)</div><img src="canvas/wf4-s4.svg"><div class="wide-c">Figure 29. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><h2 class="pb">Workflow 5: Weekly Pipeline Review</h2><p>Monday morning pipeline review: numbers in code, narrative by Claude, delivered to Slack and the head of sales.</p><figure><img src="images/arch-05-5-weekly-pipeline-review.svg" ><figcaption>Figure 30. Architecture of “5 Weekly Pipeline Review”: 10 nodes, 0 human gate(s); 2 rule and mapping nodes are summarised, not drawn.</figcaption></figure><h3>How it works</h3><ol><li>Open deals from HubSpot and the last seven days of funnel activity from the audit log.</li><li>Pipeline maths in code: total and weighted pipeline, coverage against <code>QUARTER_QUOTA</code>, stalled deals (no change in 14 days), pipeline by source.</li><li>Claude writes a 12-line review with next actions; posted to <code>#revenue</code> and emailed.</li></ol><figure><img src="images/n8n-05-pipeline.png" ><figcaption>Figure 31. Overview screenshot from the n8n editor (workflow <code>SRAPipelineRev01</code>); red triangles mark nodes waiting for credentials. Readable sections follow.</figcaption></figure><section class="wide"><div class="wide-h">Workflow 5: Weekly Pipeline Review · n8n canvas · Section 1 of 2</div><img src="canvas/wf5-s1.svg"><div class="wide-c">Figure 32. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><section class="wide"><div class="wide-h">Workflow 5: Weekly Pipeline Review · n8n canvas · Section 2 of 2</div><img src="canvas/wf5-s2.svg"><div class="wide-c">Figure 33. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><h2 class="pb">Workflow 6: Error Handler</h2><p>Error workflow for the other five: Slack alert with execution link and an audit row. Sends are never retried automatically.</p><figure><img src="images/arch-06-6-error-handler.svg" ><figcaption>Figure 34. Architecture of “6 Error Handler”: 4 nodes, 0 human gate(s); 1 rule and mapping nodes are summarised, not drawn.</figcaption></figure><section class="wide"><div class="wide-h">Workflow 6: Error Handler · n8n canvas · Section 1 of 1</div><img src="canvas/wf6-s1.svg"><div class="wide-c">Figure 35. Canvas at about 1:1 scale, drawn from the same workflow JSON that n8n imports (node names, positions and connections as in the editor). Red outline and GATE = Slack approval that fails closed.</div></section><h2 class="pb">Governance and human gates</h2>
+<table><tr><th>Control</th><th>How it is implemented</th></tr>
+<tr><td>Kill switch</td><td><code>SALES_AUTOMATION_PAUSED=true</code> stops inbound automation and outbound batches; people take over.</td></tr>
+<tr><td>Consent and suppression</td><td>Checked in code before enrichment or email: suppression list (people and domains), EU/UK consent or documented legitimate interest, 90-day recontact rule.</td></tr>
+<tr><td>Opt-outs</td><td>Honoured automatically and immediately in the suppression list, sequencer and HubSpot; every outbound email carries an opt-out line (CAN-SPAM / GDPR / PECR).</td></tr>
+<tr><td>Sending limits</td><td>Daily cap in code plus the sequencer's own warm-up limits; no automatic retries of sends.</td></tr>
+<tr><td>Human approval</td><td>SDR approves every outbound batch; AE or SDR approves every reply; AE confirms every deal stage, amount or close-date change.</td></tr>
+<tr><td>Truthful content</td><td>Every outbound claim needs a source URL; banned-phrase and length checks; answers only from the approved knowledge base.</td></tr>
+<tr><td>Untrusted input</td><td>Form text, websites and replies are data: injection screening, quarantine, tools are read-only.</td></tr>
+<tr><td>Fail-closed gates</td><td>Slack send-and-wait with time limits; timeout = not approved.</td></tr>
+<tr><td>Audit</td><td><code>audit_log</code> row on every path, including hand-offs and opt-outs; error workflow on all flows.</td></tr></table>
+<h3>Gate register (6 gates, read from the workflows)</h3><table><tr><th>Workflow</th><th>Gate</th><th>Slack channel</th><th>Role</th><th>Timeout</th></tr><tr><td>1 Inbound Lead Qualification</td><td>AE approves first reply</td><td><code>#sales-hot</code></td><td>approval</td><td>1 hours</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>SDR approves today&#x27;s batch</td><td><code>#sdr-review</code></td><td>approval</td><td>4 hours</td></tr>
+<tr><td>3 Reply Handling</td><td>AE approves reply</td><td><code>#ae-replies</code></td><td>approval</td><td>2 hours</td></tr>
+<tr><td>3 Reply Handling</td><td>SDR approves answer</td><td><code>#sdr-inbox</code></td><td>approval</td><td>4 hours</td></tr>
+<tr><td>3 Reply Handling</td><td>SDR confirms referral contact</td><td><code>#sdr-inbox</code></td><td>approval</td><td>24 hours</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>AE confirms CRM update</td><td><code>#ae-briefs</code></td><td>approval</td><td>24 hours</td></tr></table>
+<h2 class="pb">Rollout</h2>
+<table><tr><th>Phase</th><th>What runs</th><th>Exit criterion</th></tr>
+<tr><td>1. Shadow (2 weeks)</td><td>Inbound scoring and reply classification only; SDRs compare with their own judgement</td><td>Tier and class agree ≥ 85%</td></tr>
+<tr><td>2. Assisted outbound</td><td>Daily batches of 20–50 with SDR approval; replies drafted and approved</td><td>Reply rate and bounce rate within targets; zero missed opt-outs</td></tr>
+<tr><td>3. Scale</td><td>Raise <code>DAILY_SEND_CAP</code> per warmed domain; optional <code>AUTONOMY_INBOUND_REPLY=auto</code> for hot inbound</td><td>Weekly review of approvals, reply quality and pipeline created</td></tr></table>
+<h2>Deployment</h2>
+<p>Self-hosted n8n (queue mode) or n8n Cloud; HubSpot private-app token, Gmail OAuth, sequencer API key and enrichment key in n8n credentials;
+Postgres for suppression and audit; Qdrant for the approved knowledge base; Claude via the Anthropic API. Environment: <code>ICP_DESCRIPTION</code>,
+<code>VALUE_PROP</code>, <code>DAILY_SEND_CAP</code>, <code>EU_LEGITIMATE_INTEREST</code>, <code>BOOKING_LINK</code>, <code>NURTURE_LIST_ID</code>,
+<code>OUTBOUND_CAMPAIGN_ID</code>, <code>QUARTER_QUOTA</code>, <code>HEAD_OF_SALES_EMAIL</code>. Workflows import inactive.</p>
+<h2 class="pb">Appendix A. Node inventory (131 nodes)</h2><table class="small"><tr><th>Workflow</th><th>Node</th><th>Type</th></tr><tr><td>1 Inbound Lead Qualification</td><td>Website form</td><td>Webhook</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>LinkedIn Lead Gen</td><td>Webhook</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Chat widget</td><td>Webhook</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Normalise web</td><td>Edit fields</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Normalise LinkedIn</td><td>Edit fields</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Normalise chat</td><td>Edit fields</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Merge sources</td><td>Merge</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Kill switch: sales paused?</td><td>IF</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Slack: paused, handle manually</td><td>Slack</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Validate + consent</td><td>Code (JS)</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Suppression list</td><td>Postgres</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>OK to process?</td><td>IF</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Redact + injection check</td><td>Code (JS)</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Injection suspected?</td><td>IF</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Slack: quarantined lead</td><td>Slack</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Enrich person + company</td><td>HTTP request</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Qualify vs ICP (fit + BANT)</td><td>AI: information extractor</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Claude Opus (qualify)</td><td>AI model: Claude</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Tier (rules)</td><td>Code (JS)</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>HubSpot: upsert contact</td><td>HTTP request</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Route by tier</td><td>Switch</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>HubSpot: create deal</td><td>HTTP request</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Slack: hot lead to AE</td><td>Slack</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Draft first reply</td><td>AI: LLM chain</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Claude Opus (reply)</td><td>AI model: Claude</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Inbound reply autonomy = auto?</td><td>IF</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Gate: AE approves first reply</td><td>Slack</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Gate: AE approves first reply: approved?</td><td>IF</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Gmail: send reply</td><td>Gmail</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Slack: AE replies personally</td><td>Slack</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>HubSpot: add to nurture list</td><td>HTTP request</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>HubSpot: mark not a fit</td><td>HTTP request</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Slack: lead not processed</td><td>Slack</td></tr>
+<tr><td>1 Inbound Lead Qualification</td><td>Audit: inbound lead</td><td>Postgres</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Weekdays 07:00</td><td>Schedule trigger</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Kill switch: sales paused?</td><td>IF</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>HubSpot: outbound-ready contacts</td><td>HTTP request</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Suppression list (today)</td><td>Postgres</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Compliance filter + daily cap</td><td>Code (JS)</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Research agent</td><td>AI agent</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Claude Opus (research)</td><td>AI model: Claude</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Tool: company website</td><td>AI tool: HTTP</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Tool: recent news</td><td>AI tool: HTTP</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Tool: CRM history</td><td>AI tool: HTTP</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Personalised email</td><td>AI: structured output parser</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Claim + content check</td><td>Code (JS)</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Batch for review</td><td>Aggregate</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Gate: SDR approves today&#x27;s batch</td><td>Slack</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Gate: SDR approves today&#x27;s batch: approved?</td><td>IF</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Approved emails</td><td>Split out</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Only ready to send</td><td>filter</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Sequencer: add lead to campaign</td><td>HTTP request</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>HubSpot: log outbound</td><td>HTTP request</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Slack: batch held</td><td>Slack</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Slack: paused</td><td>Slack</td></tr>
+<tr><td>2 Outbound Research &amp; Personalised Sequences</td><td>Audit: outbound</td><td>Postgres</td></tr>
+<tr><td>3 Reply Handling</td><td>Sequencer reply webhook</td><td>Webhook</td></tr>
+<tr><td>3 Reply Handling</td><td>Sales inbox forward</td><td>Webhook</td></tr>
+<tr><td>3 Reply Handling</td><td>Normalise sequencer</td><td>Edit fields</td></tr>
+<tr><td>3 Reply Handling</td><td>Normalise inbox</td><td>Edit fields</td></tr>
+<tr><td>3 Reply Handling</td><td>Merge replies</td><td>Merge</td></tr>
+<tr><td>3 Reply Handling</td><td>Redact + injection check</td><td>Code (JS)</td></tr>
+<tr><td>3 Reply Handling</td><td>Opt-out check (rules)</td><td>Code (JS)</td></tr>
+<tr><td>3 Reply Handling</td><td>Opt-out?</td><td>IF</td></tr>
+<tr><td>3 Reply Handling</td><td>Suppression: add</td><td>Postgres</td></tr>
+<tr><td>3 Reply Handling</td><td>Sequencer: stop lead</td><td>HTTP request</td></tr>
+<tr><td>3 Reply Handling</td><td>HubSpot: opt out</td><td>HTTP request</td></tr>
+<tr><td>3 Reply Handling</td><td>Injection suspected?</td><td>IF</td></tr>
+<tr><td>3 Reply Handling</td><td>Slack: quarantined reply</td><td>Slack</td></tr>
+<tr><td>3 Reply Handling</td><td>Classify reply</td><td>AI: text classifier</td></tr>
+<tr><td>3 Reply Handling</td><td>Claude Haiku (classify)</td><td>AI model: Claude</td></tr>
+<tr><td>3 Reply Handling</td><td>Draft booking reply</td><td>AI: LLM chain</td></tr>
+<tr><td>3 Reply Handling</td><td>Claude Opus (booking)</td><td>AI model: Claude</td></tr>
+<tr><td>3 Reply Handling</td><td>Gate: AE approves reply</td><td>Slack</td></tr>
+<tr><td>3 Reply Handling</td><td>Gate: AE approves reply: approved?</td><td>IF</td></tr>
+<tr><td>3 Reply Handling</td><td>Gmail: send approved reply</td><td>Gmail</td></tr>
+<tr><td>3 Reply Handling</td><td>HubSpot: create deal (meeting requested)</td><td>HTTP request</td></tr>
+<tr><td>3 Reply Handling</td><td>Slack: AE replies personally</td><td>Slack</td></tr>
+<tr><td>3 Reply Handling</td><td>Answer from knowledge base</td><td>AI agent</td></tr>
+<tr><td>3 Reply Handling</td><td>Claude Opus (answers)</td><td>AI model: Claude</td></tr>
+<tr><td>3 Reply Handling</td><td>Tool: approved sales knowledge (Qdrant)</td><td>Vector store: Qdrant</td></tr>
+<tr><td>3 Reply Handling</td><td>Embeddings</td><td>Embeddings</td></tr>
+<tr><td>3 Reply Handling</td><td>Gate: SDR approves answer</td><td>Slack</td></tr>
+<tr><td>3 Reply Handling</td><td>Gate: SDR approves answer: approved?</td><td>IF</td></tr>
+<tr><td>3 Reply Handling</td><td>Gmail: send answer</td><td>Gmail</td></tr>
+<tr><td>3 Reply Handling</td><td>Extract follow-up details</td><td>AI: information extractor</td></tr>
+<tr><td>3 Reply Handling</td><td>Claude Haiku (extract)</td><td>AI model: Claude</td></tr>
+<tr><td>3 Reply Handling</td><td>Route follow-up type</td><td>Switch</td></tr>
+<tr><td>3 Reply Handling</td><td>Sequencer: pause until return</td><td>HTTP request</td></tr>
+<tr><td>3 Reply Handling</td><td>Gate: SDR confirms referral contact</td><td>Slack</td></tr>
+<tr><td>3 Reply Handling</td><td>Gate: SDR confirms referral contact: approved?</td><td>IF</td></tr>
+<tr><td>3 Reply Handling</td><td>HubSpot: create referred contact</td><td>HTTP request</td></tr>
+<tr><td>3 Reply Handling</td><td>HubSpot: follow-up task</td><td>HTTP request</td></tr>
+<tr><td>3 Reply Handling</td><td>Sequencer: stop (not interested)</td><td>HTTP request</td></tr>
+<tr><td>3 Reply Handling</td><td>Slack: #sdr-inbox (other)</td><td>Slack</td></tr>
+<tr><td>3 Reply Handling</td><td>Audit: reply</td><td>Postgres</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Every 30 minutes</td><td>Schedule trigger</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>HubSpot: meetings in next 2 h</td><td>HTTP request</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>One per meeting</td><td>Split out</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>HubSpot: account + history</td><td>HTTP request</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Write meeting brief</td><td>AI: LLM chain</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Claude Opus (brief)</td><td>AI model: Claude</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Slack: brief to AE</td><td>Slack</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>HubSpot: mark brief sent</td><td>HTTP request</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Call transcript ready</td><td>Webhook</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Prepare transcript</td><td>Edit fields</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Redact transcript</td><td>Code (JS)</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>HubSpot: current deal</td><td>HTTP request</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Summarise call + propose CRM update</td><td>AI: information extractor</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Claude Opus (call summary)</td><td>AI model: Claude</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Diff vs CRM</td><td>Code (JS)</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>HubSpot: add call note + tasks</td><td>HTTP request</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Deal fields change?</td><td>IF</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Gate: AE confirms CRM update</td><td>Slack</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Gate: AE confirms CRM update: approved?</td><td>IF</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>HubSpot: update deal</td><td>HTTP request</td></tr>
+<tr><td>4 Meeting Prep &amp; CRM Update</td><td>Audit: meetings</td><td>Postgres</td></tr>
+<tr><td>5 Weekly Pipeline Review</td><td>Mondays 07:00</td><td>Schedule trigger</td></tr>
+<tr><td>5 Weekly Pipeline Review</td><td>HubSpot: open deals</td><td>HTTP request</td></tr>
+<tr><td>5 Weekly Pipeline Review</td><td>Funnel last 7 days</td><td>Postgres</td></tr>
+<tr><td>5 Weekly Pipeline Review</td><td>Both datasets</td><td>Merge</td></tr>
+<tr><td>5 Weekly Pipeline Review</td><td>Pipeline maths</td><td>Code (JS)</td></tr>
+<tr><td>5 Weekly Pipeline Review</td><td>Write pipeline review</td><td>AI: LLM chain</td></tr>
+<tr><td>5 Weekly Pipeline Review</td><td>Claude Opus (review)</td><td>AI model: Claude</td></tr>
+<tr><td>5 Weekly Pipeline Review</td><td>Slack: #revenue</td><td>Slack</td></tr>
+<tr><td>5 Weekly Pipeline Review</td><td>Email: head of sales</td><td>Gmail</td></tr>
+<tr><td>5 Weekly Pipeline Review</td><td>Audit: pipeline review</td><td>Postgres</td></tr>
+<tr><td>6 Error Handler</td><td>On workflow error</td><td>Error trigger</td></tr>
+<tr><td>6 Error Handler</td><td>Format alert</td><td>Code (JS)</td></tr>
+<tr><td>6 Error Handler</td><td>Slack: #sales-automation</td><td>Slack</td></tr>
+<tr><td>6 Error Handler</td><td>Audit: error</td><td>Postgres</td></tr></table></body></html>

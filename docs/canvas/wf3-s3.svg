@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2320.0 -730.0 1500 900" width="1500" height="900" font-family="Segoe UI, Arial, sans-serif"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dee2e6"/></pattern></defs><rect x="2320.0" y="-730.0" width="1500" height="900" fill="#fafbfc"/><rect x="2320.0" y="-730.0" width="1500" height="900" fill="url(#dots)"/><rect x="-200" y="-720" width="860" height="200" rx="6" fill="#fff5d6" stroke="#f0d78c"/>
+<text x="-188" y="-694" font-size="15" font-weight="700" fill="#3d3a2a">Reply handling</text>
+<text x="-188" y="-670" font-size="12.5" font-weight="400" fill="#3d3a2a">Replies from the sequencer and the sales inbox are screened (redaction, injection), then opt-outs are honoured by</text>
+<text x="-188" y="-654" font-size="12.5" font-weight="400" fill="#3d3a2a">code at once. Claude classifies the rest. Interested prospects get a drafted reply with the booking link for the AE</text>
+<text x="-188" y="-638" font-size="12.5" font-weight="400" fill="#3d3a2a">to approve; questions are answered from the approved knowledge base; out-of-office pauses the sequence; referrals</text>
+<text x="-188" y="-622" font-size="12.5" font-weight="400" fill="#3d3a2a">and &#x27;not now&#x27; become HubSpot tasks.</text>
+<path d="M1650.0,300 C1650.0,240 1760.0,220 1760.0,160" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1650.0" y="292" font-size="10.5" fill="#7048e8" text-anchor="middle">model</text>
+<path d="M2140.0,-340 C2140.0,-400 2250.0,-400 2250.0,-460" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="2140.0" y="-348" font-size="10.5" fill="#7048e8" text-anchor="middle">model</text>
+<path d="M2820,-510.0 C2885.0,-510.0 2885.0,-510.0 2950,-510.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2941,-515.0 L2950,-510.0 L2941,-505.0 z" fill="#8f99a8"/>
+<path d="M2040.0,140 C2040.0,80 2250.0,60 2250.0,0" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="2040.0" y="132" font-size="10.5" fill="#7048e8" text-anchor="middle">model</text>
+<path d="M2480.0,140 C2480.0,80 2250.0,60 2250.0,0" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="2480.0" y="132" font-size="10.5" fill="#7048e8" text-anchor="middle">tool</text>
+<path d="M2480.0,340 C2480.0,280 2480.0,280 2480.0,220" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="2480.0" y="332" font-size="10.5" fill="#7048e8" text-anchor="middle">embedding</text>
+<path d="M2820,-50.0 C2885.0,-50.0 2885.0,-50.0 2950,-50.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2941,-55.0 L2950,-50.0 L2941,-45.0 z" fill="#8f99a8"/>
+<path d="M2140.0,640 C2140.0,580 2250.0,580 2250.0,520" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="2140.0" y="632" font-size="10.5" fill="#7048e8" text-anchor="middle">model</text>
+<path d="M3060,550.0 C3125.0,550.0 3125.0,550.0 3190,550.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3181,545.0 L3190,550.0 L3181,555.0 z" fill="#8f99a8"/>
+<path d="M330,-10.0 C395.0,-10.0 395.0,73.33333333333334 460,73.33333333333334" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M451,68.33333333333334 L460,73.33333333333334 L451,78.33333333333334 z" fill="#8f99a8"/>
+<path d="M330,190.0 C395.0,190.0 395.0,106.66666666666667 460,106.66666666666667" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M451,101.66666666666667 L460,106.66666666666667 L451,111.66666666666667 z" fill="#8f99a8"/>
+<path d="M100,-10.0 C165.0,-10.0 165.0,-10.0 230,-10.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M221,-15.0 L230,-10.0 L221,-5.0 z" fill="#8f99a8"/>
+<path d="M100,190.0 C165.0,190.0 165.0,190.0 230,190.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M221,185.0 L230,190.0 L221,195.0 z" fill="#8f99a8"/>
+<path d="M560,90.0 C625.0,90.0 625.0,90.0 690,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M681,85.0 L690,90.0 L681,95.0 z" fill="#8f99a8"/>
+<path d="M790,90.0 C855.0,90.0 855.0,90.0 920,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M911,85.0 L920,90.0 L911,95.0 z" fill="#8f99a8"/>
+<path d="M1020,90.0 C1085.0,90.0 1085.0,90.0 1150,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1141,85.0 L1150,90.0 L1141,95.0 z" fill="#8f99a8"/>
+<path d="M1250,73.33333333333334 C1315.0,73.33333333333334 1315.0,-250.0 1380,-250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1371,-255.0 L1380,-250.0 L1371,-245.0 z" fill="#8f99a8"/>
+<text x="1256" y="68.33333333333334" font-size="11" fill="#5c6370">true</text>
+<path d="M1250,106.66666666666667 C1315.0,106.66666666666667 1315.0,190.0 1380,190.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1371,185.0 L1380,190.0 L1371,195.0 z" fill="#8f99a8"/>
+<text x="1256" y="101.66666666666667" font-size="11" fill="#5c6370">false</text>
+<path d="M1480,-250.0 C1545.0,-250.0 1545.0,-250.0 1610,-250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1601,-255.0 L1610,-250.0 L1601,-245.0 z" fill="#8f99a8"/>
+<path d="M1710,-250.0 C1775.0,-250.0 1775.0,-250.0 1840,-250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1831,-255.0 L1840,-250.0 L1831,-245.0 z" fill="#8f99a8"/>
+<path d="M1940,-250.0 C2810.0,-250.0 2810.0,250.0 3680,250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3671,245.0 L3680,250.0 L3671,255.0 z" fill="#8f99a8"/>
+<path d="M1480,173.33333333333334 C1560,173.33333333333334 1560,550.0 1430.0,550.0 S1300,430.0 1380,430.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1371,425.0 L1380,430.0 L1371,435.0 z" fill="#8f99a8"/>
+<text x="1486" y="168.33333333333334" font-size="11" fill="#5c6370">true</text>
+<path d="M1480,206.66666666666669 C1545.0,206.66666666666669 1545.0,110.0 1610,110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1601,105.0 L1610,110.0 L1601,115.0 z" fill="#8f99a8"/>
+<text x="1486" y="201.66666666666669" font-size="11" fill="#5c6370">false</text>
+<path d="M1910,72.5 C2005.0,72.5 2005.0,-510.0 2100,-510.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2091,-515.0 L2100,-510.0 L2091,-505.0 z" fill="#8f99a8"/>
+<text x="1916" y="67.5" font-size="11" fill="#5c6370">interested</text>
+<path d="M1910,85.0 C2005.0,85.0 2005.0,-50.0 2100,-50.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2091,-55.0 L2100,-50.0 L2091,-45.0 z" fill="#8f99a8"/>
+<text x="1916" y="80.0" font-size="11" fill="#5c6370">question</text>
+<path d="M1910,97.5 C2005.0,97.5 2005.0,470.0 2100,470.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2091,465.0 L2100,470.0 L2091,475.0 z" fill="#8f99a8"/>
+<text x="1916" y="92.5" font-size="11" fill="#5c6370">not_now</text>
+<path d="M1910,110.0 C2005.0,110.0 2005.0,470.0 2100,470.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2091,465.0 L2100,470.0 L2091,475.0 z" fill="#8f99a8"/>
+<text x="1916" y="105.0" font-size="11" fill="#5c6370">out_of_office</text>
+<path d="M1910,122.5 C2005.0,122.5 2005.0,470.0 2100,470.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2091,465.0 L2100,470.0 L2091,475.0 z" fill="#8f99a8"/>
+<text x="1916" y="117.5" font-size="11" fill="#5c6370">referral</text>
+<path d="M1910,135.0 C2005.0,135.0 2005.0,930.0 2100,930.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2091,925.0 L2100,930.0 L2091,935.0 z" fill="#8f99a8"/>
+<text x="1916" y="130.0" font-size="11" fill="#5c6370">negative</text>
+<path d="M1910,147.5 C2005.0,147.5 2005.0,1110.0 2100,1110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2091,1105.0 L2100,1110.0 L2091,1115.0 z" fill="#8f99a8"/>
+<path d="M2400,-510.0 C2560.0,-510.0 2560.0,-510.0 2720,-510.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2711,-515.0 L2720,-510.0 L2711,-505.0 z" fill="#8f99a8"/>
+<path d="M3050,-526.6666666666666 C3115.0,-526.6666666666666 3115.0,-610.0 3180,-610.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3171,-615.0 L3180,-610.0 L3171,-605.0 z" fill="#8f99a8"/>
+<text x="3056" y="-531.6666666666666" font-size="11" fill="#5c6370">true</text>
+<path d="M3050,-493.3333333333333 C3115.0,-493.3333333333333 3115.0,-410.0 3180,-410.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3171,-415.0 L3180,-410.0 L3171,-405.0 z" fill="#8f99a8"/>
+<text x="3056" y="-498.3333333333333" font-size="11" fill="#5c6370">false</text>
+<path d="M3280,-610.0 C3345.0,-610.0 3345.0,-610.0 3410,-610.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3401,-615.0 L3410,-610.0 L3401,-605.0 z" fill="#8f99a8"/>
+<path d="M3510,-610.0 C3595.0,-610.0 3595.0,250.0 3680,250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3671,245.0 L3680,250.0 L3671,255.0 z" fill="#8f99a8"/>
+<path d="M2400,-50.0 C2560.0,-50.0 2560.0,-50.0 2720,-50.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2711,-55.0 L2720,-50.0 L2711,-45.0 z" fill="#8f99a8"/>
+<path d="M3050,-66.66666666666666 C3115.0,-66.66666666666666 3115.0,-110.0 3180,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3171,-115.0 L3180,-110.0 L3171,-105.0 z" fill="#8f99a8"/>
+<text x="3056" y="-71.66666666666666" font-size="11" fill="#5c6370">true</text>
+<path d="M3050,-33.33333333333333 C3130,-33.33333333333333 3130,1230.0 2575.0,1230.0 S2020,1110.0 2100,1110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2091,1105.0 L2100,1110.0 L2091,1115.0 z" fill="#8f99a8"/>
+<text x="3056" y="-38.33333333333333" font-size="11" fill="#5c6370">false</text>
+<path d="M2400,470.0 C2560.0,470.0 2560.0,470.0 2720,470.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2711,465.0 L2720,470.0 L2711,475.0 z" fill="#8f99a8"/>
+<path d="M2820,445.0 C2890.0,445.0 2890.0,370.0 2960,370.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2951,365.0 L2960,370.0 L2951,375.0 z" fill="#8f99a8"/>
+<text x="2826" y="440.0" font-size="11" fill="#5c6370">ooo</text>
+<path d="M2820,470.0 C2890.0,470.0 2890.0,550.0 2960,550.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2951,545.0 L2960,550.0 L2951,555.0 z" fill="#8f99a8"/>
+<text x="2826" y="465.0" font-size="11" fill="#5c6370">referral</text>
+<path d="M2820,495.0 C2890.0,495.0 2890.0,750.0 2960,750.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2951,745.0 L2960,750.0 L2951,755.0 z" fill="#8f99a8"/>
+<text x="2826" y="490.0" font-size="11" fill="#5c6370">later</text>
+<path d="M3290,533.3333333333334 C3355.0,533.3333333333334 3355.0,510.0 3420,510.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3411,505.0 L3420,510.0 L3411,515.0 z" fill="#8f99a8"/>
+<text x="3296" y="528.3333333333334" font-size="11" fill="#5c6370">true</text>
+<path d="M3290,566.6666666666666 C3485.0,566.6666666666666 3485.0,250.0 3680,250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3671,245.0 L3680,250.0 L3671,255.0 z" fill="#8f99a8"/>
+<text x="3296" y="561.6666666666666" font-size="11" fill="#5c6370">false</text>
+<path d="M3280,-410.0 C3480.0,-410.0 3480.0,250.0 3680,250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3671,245.0 L3680,250.0 L3671,255.0 z" fill="#8f99a8"/>
+<path d="M3280,-110.0 C3480.0,-110.0 3480.0,250.0 3680,250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3671,245.0 L3680,250.0 L3671,255.0 z" fill="#8f99a8"/>
+<path d="M3060,370.0 C3370.0,370.0 3370.0,250.0 3680,250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3671,245.0 L3680,250.0 L3671,255.0 z" fill="#8f99a8"/>
+<path d="M3520,510.0 C3600.0,510.0 3600.0,250.0 3680,250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3671,245.0 L3680,250.0 L3671,255.0 z" fill="#8f99a8"/>
+<path d="M3060,750.0 C3370.0,750.0 3370.0,250.0 3680,250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3671,245.0 L3680,250.0 L3671,255.0 z" fill="#8f99a8"/>
+<path d="M2200,930.0 C2940.0,930.0 2940.0,250.0 3680,250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3671,245.0 L3680,250.0 L3671,255.0 z" fill="#8f99a8"/>
+<path d="M2200,1110.0 C2940.0,1110.0 2940.0,250.0 3680,250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3671,245.0 L3680,250.0 L3671,255.0 z" fill="#8f99a8"/>
+<path d="M1480,430.0 C2580.0,430.0 2580.0,250.0 3680,250.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3671,245.0 L3680,250.0 L3671,255.0 z" fill="#8f99a8"/>
+<rect x="0" y="-60" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<path d="M2,-20 L-14,-10 L2,0" fill="#e8590c"/>
+<text x="50.0" y="-3.0" font-size="19" font-weight="700" fill="#e8590c" text-anchor="middle">HOOK</text>
+<text x="50.0" y="62" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Sequencer reply</text>
+<text x="50.0" y="79" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">webhook</text>
+<rect x="0" y="140" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<path d="M2,180 L-14,190 L2,200" fill="#e8590c"/>
+<text x="50.0" y="197.0" font-size="19" font-weight="700" fill="#e8590c" text-anchor="middle">HOOK</text>
+<text x="50.0" y="262" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Sales inbox forward</text>
+<rect x="230" y="-60" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="280.0" y="-3.0" font-size="19" font-weight="700" fill="#5c7cfa" text-anchor="middle">SET</text>
+<text x="280.0" y="62" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Normalise sequencer</text>
+<rect x="230" y="140" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="280.0" y="197.0" font-size="19" font-weight="700" fill="#5c7cfa" text-anchor="middle">SET</text>
+<text x="280.0" y="262" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Normalise inbox</text>
+<rect x="460" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="510.0" y="97.0" font-size="19" font-weight="700" fill="#0c8599" text-anchor="middle">MRG</text>
+<text x="510.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Merge replies</text>
+<rect x="690" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="740.0" y="97.0" font-size="19" font-weight="700" fill="#f08c00" text-anchor="middle">{ }</text>
+<text x="740.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Redact + injection</text>
+<text x="740.0" y="179" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">check</text>
+<rect x="920" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="970.0" y="97.0" font-size="19" font-weight="700" fill="#f08c00" text-anchor="middle">{ }</text>
+<text x="970.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Opt-out check</text>
+<text x="970.0" y="179" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(rules)</text>
+<rect x="1150" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1200.0" y="97.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="1200.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Opt-out?</text>
+<rect x="1380" y="-300" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1430.0" y="-243.0" font-size="19" font-weight="700" fill="#1864ab" text-anchor="middle">PG</text>
+<text x="1430.0" y="-178" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Suppression: add</text>
+<rect x="1610" y="-300" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1660.0" y="-243.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="1660.0" y="-178" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Sequencer: stop</text>
+<text x="1660.0" y="-161" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">lead</text>
+<text x="1660.0" y="-142" font-size="11.5" fill="#6a737d" text-anchor="middle">POST SEQUENCER_API_URL</text>
+<rect x="1840" y="-300" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1890.0" y="-243.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="1890.0" y="-178" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: opt out</text>
+<text x="1890.0" y="-159" font-size="11.5" fill="#6a737d" text-anchor="middle">PATCH</text>
+<rect x="1380" y="140" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1430.0" y="197.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="1430.0" y="262" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Injection</text>
+<text x="1430.0" y="279" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">suspected?</text>
+<rect x="1380" y="380" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1430.0" y="437.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<text x="1430.0" y="502" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: quarantined</text>
+<text x="1430.0" y="519" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">reply</text>
+<text x="1430.0" y="538" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
+<rect x="1610" y="60" width="300" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1626" y="90" font-size="13" font-weight="700" fill="#7048e8">CLASS</text>
+<text x="1626" y="114" font-size="14" font-weight="600" fill="#1f2328">Classify reply</text>
+<circle cx="1650" cy="340" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1650" y="346" font-size="15" font-weight="700" fill="#c96442" text-anchor="middle">A\</text>
+<text x="1650.0" y="400" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Claude Haiku</text>
+<text x="1650.0" y="417" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(classify)</text>
+<text x="1650.0" y="436" font-size="11.5" fill="#6a737d" text-anchor="middle">claude-haiku-5-5</text>
+<rect x="2100" y="-560" width="300" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2116" y="-530" font-size="13" font-weight="700" fill="#7048e8">LLM</text>
+<text x="2116" y="-506" font-size="14" font-weight="600" fill="#1f2328">Draft booking reply</text>
+<circle cx="2140" cy="-300" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2140" y="-294" font-size="15" font-weight="700" fill="#c96442" text-anchor="middle">A\</text>
+<text x="2140.0" y="-240" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Claude Opus</text>
+<text x="2140.0" y="-223" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(booking)</text>
+<text x="2140.0" y="-204" font-size="11.5" fill="#6a737d" text-anchor="middle">claude-opus-5-5</text>
+<rect x="2720" y="-560" width="100" height="100" rx="10" fill="#ffffff" stroke="#e03131" stroke-width="3"/>
+<text x="2770.0" y="-503.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<rect x="2790" y="-572" width="42" height="20" rx="10" fill="#e03131"/><text x="2811" y="-557" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">GATE</text>
+<text x="2770.0" y="-438" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: AE approves</text>
+<text x="2770.0" y="-421" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">reply</text>
+<text x="2770.0" y="-402" font-size="11.5" fill="#6a737d" text-anchor="middle">send and wait: approval</text>
+<rect x="2950" y="-560" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3000.0" y="-503.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="3000.0" y="-438" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: AE approves</text>
+<text x="3000.0" y="-421" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">reply: approved?</text>
+<rect x="3180" y="-660" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3230.0" y="-603.0" font-size="15" font-weight="700" fill="#c92a2a" text-anchor="middle">GMAIL</text>
+<text x="3230.0" y="-538" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gmail: send</text>
+<text x="3230.0" y="-521" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">approved reply</text>
+<rect x="3410" y="-660" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3460.0" y="-603.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="3460.0" y="-538" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: create</text>
+<text x="3460.0" y="-521" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">deal (meeting</text>
+<text x="3460.0" y="-504" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">requested)</text>
+<text x="3460.0" y="-485" font-size="11.5" fill="#6a737d" text-anchor="middle">POST</text>
+<rect x="3180" y="-460" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3230.0" y="-403.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<text x="3230.0" y="-338" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: AE replies</text>
+<text x="3230.0" y="-321" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">personally</text>
+<text x="3230.0" y="-302" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
+<rect x="2100" y="-100" width="300" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2116" y="-70" font-size="13" font-weight="700" fill="#7048e8">AGENT</text>
+<text x="2116" y="-46" font-size="14" font-weight="600" fill="#1f2328">Answer from knowledge base</text>
+<circle cx="2040" cy="180" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2040" y="186" font-size="15" font-weight="700" fill="#c96442" text-anchor="middle">A\</text>
+<text x="2040.0" y="240" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Claude Opus</text>
+<text x="2040.0" y="257" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(answers)</text>
+<text x="2040.0" y="276" font-size="11.5" fill="#6a737d" text-anchor="middle">claude-opus-5-5</text>
+<circle cx="2480" cy="180" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2480" y="186" font-size="12" font-weight="700" fill="#dc244c" text-anchor="middle">QDRANT</text>
+<text x="2480.0" y="240" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Tool: approved</text>
+<text x="2480.0" y="257" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">sales knowledge</text>
+<text x="2480.0" y="274" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(Qdrant)</text>
+<circle cx="2480" cy="380" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2480" y="386" font-size="15" font-weight="700" fill="#10a37f" text-anchor="middle">EMB</text>
+<text x="2480.0" y="440" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Embeddings</text>
+<rect x="2720" y="-100" width="100" height="100" rx="10" fill="#ffffff" stroke="#e03131" stroke-width="3"/>
+<text x="2770.0" y="-43.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<rect x="2790" y="-112" width="42" height="20" rx="10" fill="#e03131"/><text x="2811" y="-97" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">GATE</text>
+<text x="2770.0" y="22" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: SDR approves</text>
+<text x="2770.0" y="39" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">answer</text>
+<text x="2770.0" y="58" font-size="11.5" fill="#6a737d" text-anchor="middle">send and wait: approval</text>
+<rect x="2950" y="-100" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3000.0" y="-43.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="3000.0" y="22" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: SDR approves</text>
+<text x="3000.0" y="39" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">answer: approved?</text>
+<rect x="3180" y="-160" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3230.0" y="-103.0" font-size="15" font-weight="700" fill="#c92a2a" text-anchor="middle">GMAIL</text>
+<text x="3230.0" y="-38" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gmail: send answer</text>
+<rect x="2100" y="420" width="300" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2116" y="450" font-size="13" font-weight="700" fill="#7048e8">EXTRACT</text>
+<text x="2116" y="474" font-size="14" font-weight="600" fill="#1f2328">Extract follow-up details</text>
+<circle cx="2140" cy="680" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2140" y="686" font-size="15" font-weight="700" fill="#c96442" text-anchor="middle">A\</text>
+<text x="2140.0" y="740" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Claude Haiku</text>
+<text x="2140.0" y="757" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(extract)</text>
+<text x="2140.0" y="776" font-size="11.5" fill="#6a737d" text-anchor="middle">claude-haiku-5-5</text>
+<rect x="2720" y="420" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2770.0" y="477.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">SW</text>
+<text x="2770.0" y="542" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Route follow-up</text>
+<text x="2770.0" y="559" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">type</text>
+<rect x="2960" y="320" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3010.0" y="377.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="3010.0" y="442" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Sequencer: pause</text>
+<text x="3010.0" y="459" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">until return</text>
+<text x="3010.0" y="478" font-size="11.5" fill="#6a737d" text-anchor="middle">POST SEQUENCER_API_URL</text>
+<rect x="2960" y="500" width="100" height="100" rx="10" fill="#ffffff" stroke="#e03131" stroke-width="3"/>
+<text x="3010.0" y="557.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<rect x="3030" y="488" width="42" height="20" rx="10" fill="#e03131"/><text x="3051" y="503" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">GATE</text>
+<text x="3010.0" y="622" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: SDR confirms</text>
+<text x="3010.0" y="639" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">referral contact</text>
+<text x="3010.0" y="658" font-size="11.5" fill="#6a737d" text-anchor="middle">send and wait: approval</text>
+<rect x="3190" y="500" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3240.0" y="557.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="3240.0" y="622" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: SDR confirms</text>
+<text x="3240.0" y="639" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">referral contact:</text>
+<text x="3240.0" y="656" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">approved?</text>
+<rect x="3420" y="460" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3470.0" y="517.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="3470.0" y="582" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: create</text>
+<text x="3470.0" y="599" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">referred contact</text>
+<text x="3470.0" y="618" font-size="11.5" fill="#6a737d" text-anchor="middle">POST</text>
+<rect x="2960" y="700" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3010.0" y="757.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="3010.0" y="822" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: follow-up</text>
+<text x="3010.0" y="839" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">task</text>
+<text x="3010.0" y="858" font-size="11.5" fill="#6a737d" text-anchor="middle">POST</text>
+<rect x="2100" y="880" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2150.0" y="937.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="2150.0" y="1002" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Sequencer: stop</text>
+<text x="2150.0" y="1019" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(not interested)</text>
+<text x="2150.0" y="1038" font-size="11.5" fill="#6a737d" text-anchor="middle">POST SEQUENCER_API_URL</text>
+<rect x="2100" y="1060" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2150.0" y="1117.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<text x="2150.0" y="1182" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: #sdr-inbox</text>
+<text x="2150.0" y="1199" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(other)</text>
+<text x="2150.0" y="1218" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
+<rect x="3680" y="200" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3730.0" y="257.0" font-size="19" font-weight="700" fill="#1864ab" text-anchor="middle">PG</text>
+<text x="3730.0" y="322" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Audit: reply</text><text x="2334.0" y="156.0" font-size="13" fill="#868e96">Section 3 of 9 (row 1, column 3)</text></svg>

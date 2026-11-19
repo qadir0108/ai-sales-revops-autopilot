@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2300.0 -430 1500 880" width="1500" height="880" font-family="Segoe UI, Arial, sans-serif"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dee2e6"/></pattern></defs><rect x="2300.0" y="-430" width="1500" height="880" fill="#fafbfc"/><rect x="2300.0" y="-430" width="1500" height="880" fill="url(#dots)"/><rect x="-200" y="-620" width="860" height="200" rx="6" fill="#fff5d6" stroke="#f0d78c"/>
+<text x="-188" y="-594" font-size="15" font-weight="700" fill="#3d3a2a">Inbound lead qualification</text>
+<text x="-188" y="-570" font-size="12.5" font-weight="400" fill="#3d3a2a">Leads from the website form, LinkedIn Lead Gen and the chat widget are de-duplicated, checked against the</text>
+<text x="-188" y="-554" font-size="12.5" font-weight="400" fill="#3d3a2a">suppression list and consent rules, enriched, then qualified by Claude against the ICP (fit + BANT). Code turns that</text>
+<text x="-188" y="-538" font-size="12.5" font-weight="400" fill="#3d3a2a">into a tier; hot leads reach an AE in minutes with a brief, and the first reply waits for the AE unless autonomy is</text>
+<text x="-188" y="-522" font-size="12.5" font-weight="400" fill="#3d3a2a">on.</text>
+<rect x="760" y="-620" width="760" height="230" rx="6" fill="#fff5d6" stroke="#f0d78c"/>
+<text x="772" y="-594" font-size="15" font-weight="700" fill="#3d3a2a">Governance</text>
+<text x="772" y="-570" font-size="12.5" font-weight="400" fill="#3d3a2a">- Kill switch SALES_AUTOMATION_PAUSED.</text>
+<text x="772" y="-550" font-size="12.5" font-weight="400" fill="#3d3a2a">- Consent and suppression checked before anything else; suppressed contacts are never enriched or</text>
+<text x="772" y="-534" font-size="12.5" font-weight="400" fill="#3d3a2a">emailed.</text>
+<text x="772" y="-514" font-size="12.5" font-weight="400" fill="#3d3a2a">- Phone / card numbers redacted before Claude; form text screened for prompt injection.</text>
+<text x="772" y="-494" font-size="12.5" font-weight="400" fill="#3d3a2a">- Tier thresholds are code, not AI. Customer email waits for the AE unless</text>
+<text x="772" y="-478" font-size="12.5" font-weight="400" fill="#3d3a2a">AUTONOMY_INBOUND_REPLY=auto.</text>
+<text x="772" y="-458" font-size="12.5" font-weight="400" fill="#3d3a2a">- Audit row on every path.</text>
+<path d="M2340.0,180 C2340.0,120 2450.0,120 2450.0,60" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="2340.0" y="172" font-size="10.5" fill="#7048e8" text-anchor="middle">model</text>
+<path d="M3610.0,60 C3610.0,0 3720.0,0 3720.0,-60" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="3610.0" y="52" font-size="10.5" fill="#7048e8" text-anchor="middle">model</text>
+<path d="M4250,-10.0 C4315.0,-10.0 4315.0,-10.0 4380,-10.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4371,-15.0 L4380,-10.0 L4371,-5.0 z" fill="#8f99a8"/>
+<path d="M330,-110.0 C395.0,-110.0 395.0,65.0 460,65.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M451,60.0 L460,65.0 L451,70.0 z" fill="#8f99a8"/>
+<path d="M330,90.0 C395.0,90.0 395.0,90.0 460,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M451,85.0 L460,90.0 L451,95.0 z" fill="#8f99a8"/>
+<path d="M330,290.0 C395.0,290.0 395.0,115.0 460,115.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M451,110.0 L460,115.0 L451,120.0 z" fill="#8f99a8"/>
+<path d="M100,-110.0 C165.0,-110.0 165.0,-110.0 230,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M221,-115.0 L230,-110.0 L221,-105.0 z" fill="#8f99a8"/>
+<path d="M100,90.0 C165.0,90.0 165.0,90.0 230,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M221,85.0 L230,90.0 L221,95.0 z" fill="#8f99a8"/>
+<path d="M100,290.0 C165.0,290.0 165.0,290.0 230,290.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M221,285.0 L230,290.0 L221,295.0 z" fill="#8f99a8"/>
+<path d="M560,90.0 C625.0,90.0 625.0,90.0 690,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M681,85.0 L690,90.0 L681,95.0 z" fill="#8f99a8"/>
+<path d="M790,73.33333333333334 C855.0,73.33333333333334 855.0,-90.0 920,-90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M911,-95.0 L920,-90.0 L911,-85.0 z" fill="#8f99a8"/>
+<text x="796" y="68.33333333333334" font-size="11" fill="#5c6370">true</text>
+<path d="M790,106.66666666666667 C855.0,106.66666666666667 855.0,90.0 920,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M911,85.0 L920,90.0 L911,95.0 z" fill="#8f99a8"/>
+<text x="796" y="101.66666666666667" font-size="11" fill="#5c6370">false</text>
+<path d="M1020,90.0 C1085.0,90.0 1085.0,90.0 1150,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1141,85.0 L1150,90.0 L1141,95.0 z" fill="#8f99a8"/>
+<path d="M1250,90.0 C1315.0,90.0 1315.0,90.0 1380,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1371,85.0 L1380,90.0 L1371,95.0 z" fill="#8f99a8"/>
+<path d="M1480,73.33333333333334 C1545.0,73.33333333333334 1545.0,10.0 1610,10.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1601,5.0 L1610,10.0 L1601,15.0 z" fill="#8f99a8"/>
+<text x="1486" y="68.33333333333334" font-size="11" fill="#5c6370">true</text>
+<path d="M1480,106.66666666666667 C1545.0,106.66666666666667 1545.0,270.0 1610,270.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1601,265.0 L1610,270.0 L1601,275.0 z" fill="#8f99a8"/>
+<text x="1486" y="101.66666666666667" font-size="11" fill="#5c6370">false</text>
+<path d="M1710,10.0 C1775.0,10.0 1775.0,10.0 1840,10.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1831,5.0 L1840,10.0 L1831,15.0 z" fill="#8f99a8"/>
+<path d="M1940,-6.666666666666664 C2005.0,-6.666666666666664 2005.0,-170.0 2070,-170.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2061,-175.0 L2070,-170.0 L2061,-165.0 z" fill="#8f99a8"/>
+<text x="1946" y="-11.666666666666664" font-size="11" fill="#5c6370">true</text>
+<path d="M1940,26.66666666666667 C2005.0,26.66666666666667 2005.0,10.0 2070,10.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2061,5.0 L2070,10.0 L2061,15.0 z" fill="#8f99a8"/>
+<text x="1946" y="21.66666666666667" font-size="11" fill="#5c6370">false</text>
+<path d="M2170,10.0 C2235.0,10.0 2235.0,10.0 2300,10.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2291,5.0 L2300,10.0 L2291,15.0 z" fill="#8f99a8"/>
+<path d="M2600,10.0 C2660,10.0 2580,10.0 2640,10.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2631,5.0 L2640,10.0 L2631,15.0 z" fill="#8f99a8"/>
+<path d="M2740,10.0 C2805.0,10.0 2805.0,10.0 2870,10.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2861,5.0 L2870,10.0 L2861,15.0 z" fill="#8f99a8"/>
+<path d="M2970,10.0 C3035.0,10.0 3035.0,10.0 3100,10.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3091,5.0 L3100,10.0 L3091,15.0 z" fill="#8f99a8"/>
+<path d="M3200,-15.0 C3270.0,-15.0 3270.0,-210.0 3340,-210.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3331,-215.0 L3340,-210.0 L3331,-205.0 z" fill="#8f99a8"/>
+<text x="3206" y="-20.0" font-size="11" fill="#5c6370">hot</text>
+<path d="M3200,10.0 C3270.0,10.0 3270.0,110.0 3340,110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3331,105.0 L3340,110.0 L3331,115.0 z" fill="#8f99a8"/>
+<text x="3206" y="5.0" font-size="11" fill="#5c6370">warm</text>
+<path d="M3200,35.0 C3270.0,35.0 3270.0,290.0 3340,290.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3331,285.0 L3340,290.0 L3331,295.0 z" fill="#8f99a8"/>
+<text x="3206" y="30.0" font-size="11" fill="#5c6370">fallback</text>
+<path d="M3440,-210.0 C3505.0,-210.0 3505.0,-310.0 3570,-310.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3561,-315.0 L3570,-310.0 L3561,-305.0 z" fill="#8f99a8"/>
+<path d="M3440,-210.0 C3505.0,-210.0 3505.0,-110.0 3570,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3561,-115.0 L3570,-110.0 L3561,-105.0 z" fill="#8f99a8"/>
+<path d="M3870,-110.0 C3930,-110.0 3860,-110.0 3920,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M3911,-115.0 L3920,-110.0 L3911,-105.0 z" fill="#8f99a8"/>
+<path d="M4020,-126.66666666666666 C4315.0,-126.66666666666666 4315.0,-110.0 4610,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4601,-115.0 L4610,-110.0 L4601,-105.0 z" fill="#8f99a8"/>
+<text x="4026" y="-131.66666666666666" font-size="11" fill="#5c6370">true</text>
+<path d="M4020,-93.33333333333333 C4085.0,-93.33333333333333 4085.0,-10.0 4150,-10.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4141,-15.0 L4150,-10.0 L4141,-5.0 z" fill="#8f99a8"/>
+<text x="4026" y="-98.33333333333333" font-size="11" fill="#5c6370">false</text>
+<path d="M4480,-26.666666666666664 C4545.0,-26.666666666666664 4545.0,-110.0 4610,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4601,-115.0 L4610,-110.0 L4601,-105.0 z" fill="#8f99a8"/>
+<text x="4486" y="-31.666666666666664" font-size="11" fill="#5c6370">true</text>
+<path d="M4480,6.666666666666671 C4545.0,6.666666666666671 4545.0,90.0 4610,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4601,85.0 L4610,90.0 L4601,95.0 z" fill="#8f99a8"/>
+<text x="4486" y="1.6666666666666714" font-size="11" fill="#5c6370">false</text>
+<path d="M4710,-110.0 C4775.0,-110.0 4775.0,90.0 4840,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4831,85.0 L4840,90.0 L4831,95.0 z" fill="#8f99a8"/>
+<path d="M4710,90.0 C4775.0,90.0 4775.0,90.0 4840,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4831,85.0 L4840,90.0 L4831,95.0 z" fill="#8f99a8"/>
+<path d="M3440,110.0 C4140.0,110.0 4140.0,90.0 4840,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4831,85.0 L4840,90.0 L4831,95.0 z" fill="#8f99a8"/>
+<path d="M3440,290.0 C4140.0,290.0 4140.0,90.0 4840,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4831,85.0 L4840,90.0 L4831,95.0 z" fill="#8f99a8"/>
+<path d="M1020,-90.0 C2930.0,-90.0 2930.0,90.0 4840,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4831,85.0 L4840,90.0 L4831,95.0 z" fill="#8f99a8"/>
+<path d="M2170,-170.0 C3505.0,-170.0 3505.0,90.0 4840,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4831,85.0 L4840,90.0 L4831,95.0 z" fill="#8f99a8"/>
+<path d="M1710,270.0 C3275.0,270.0 3275.0,90.0 4840,90.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M4831,85.0 L4840,90.0 L4831,95.0 z" fill="#8f99a8"/>
+<rect x="0" y="-160" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<path d="M2,-120 L-14,-110 L2,-100" fill="#e8590c"/>
+<text x="50.0" y="-103.0" font-size="19" font-weight="700" fill="#e8590c" text-anchor="middle">HOOK</text>
+<text x="50.0" y="-38" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Website form</text>
+<rect x="0" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<path d="M2,80 L-14,90 L2,100" fill="#e8590c"/>
+<text x="50.0" y="97.0" font-size="19" font-weight="700" fill="#e8590c" text-anchor="middle">HOOK</text>
+<text x="50.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">LinkedIn Lead Gen</text>
+<rect x="0" y="240" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<path d="M2,280 L-14,290 L2,300" fill="#e8590c"/>
+<text x="50.0" y="297.0" font-size="19" font-weight="700" fill="#e8590c" text-anchor="middle">HOOK</text>
+<text x="50.0" y="362" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Chat widget</text>
+<rect x="230" y="-160" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="280.0" y="-103.0" font-size="19" font-weight="700" fill="#5c7cfa" text-anchor="middle">SET</text>
+<text x="280.0" y="-38" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Normalise web</text>
+<rect x="230" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="280.0" y="97.0" font-size="19" font-weight="700" fill="#5c7cfa" text-anchor="middle">SET</text>
+<text x="280.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Normalise LinkedIn</text>
+<rect x="230" y="240" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="280.0" y="297.0" font-size="19" font-weight="700" fill="#5c7cfa" text-anchor="middle">SET</text>
+<text x="280.0" y="362" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Normalise chat</text>
+<rect x="460" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="510.0" y="97.0" font-size="19" font-weight="700" fill="#0c8599" text-anchor="middle">MRG</text>
+<text x="510.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Merge sources</text>
+<rect x="690" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="740.0" y="97.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="740.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Kill switch: sales</text>
+<text x="740.0" y="179" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">paused?</text>
+<rect x="920" y="-140" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="970.0" y="-83.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<text x="970.0" y="-18" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: paused,</text>
+<text x="970.0" y="-1" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">handle manually</text>
+<text x="970.0" y="18" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
+<rect x="920" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="970.0" y="97.0" font-size="19" font-weight="700" fill="#f08c00" text-anchor="middle">{ }</text>
+<text x="970.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Validate + consent</text>
+<rect x="1150" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1200.0" y="97.0" font-size="19" font-weight="700" fill="#1864ab" text-anchor="middle">PG</text>
+<text x="1200.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Suppression list</text>
+<rect x="1380" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1430.0" y="97.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="1430.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">OK to process?</text>
+<rect x="1610" y="-40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1660.0" y="17.0" font-size="19" font-weight="700" fill="#f08c00" text-anchor="middle">{ }</text>
+<text x="1660.0" y="82" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Redact + injection</text>
+<text x="1660.0" y="99" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">check</text>
+<rect x="1840" y="-40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1890.0" y="17.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="1890.0" y="82" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Injection</text>
+<text x="1890.0" y="99" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">suspected?</text>
+<rect x="2070" y="-220" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2120.0" y="-163.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<text x="2120.0" y="-98" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: quarantined</text>
+<text x="2120.0" y="-81" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">lead</text>
+<text x="2120.0" y="-62" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
+<rect x="2070" y="-40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2120.0" y="17.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="2120.0" y="82" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Enrich person +</text>
+<text x="2120.0" y="99" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">company</text>
+<text x="2120.0" y="118" font-size="11.5" fill="#6a737d" text-anchor="middle">POST ENRICHMENT_API_URL</text>
+<rect x="2300" y="-40" width="300" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2316" y="-10" font-size="13" font-weight="700" fill="#7048e8">EXTRACT</text>
+<text x="2316" y="14" font-size="14" font-weight="600" fill="#1f2328">Qualify vs ICP (fit + BANT)</text>
+<circle cx="2340" cy="220" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2340" y="226" font-size="15" font-weight="700" fill="#c96442" text-anchor="middle">A\</text>
+<text x="2340.0" y="280" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Claude Opus</text>
+<text x="2340.0" y="297" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">(qualify)</text>
+<text x="2340.0" y="316" font-size="11.5" fill="#6a737d" text-anchor="middle">claude-opus-5-5</text>
+<rect x="2640" y="-40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2690.0" y="17.0" font-size="19" font-weight="700" fill="#f08c00" text-anchor="middle">{ }</text>
+<text x="2690.0" y="82" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Tier (rules)</text>
+<rect x="2870" y="-40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2920.0" y="17.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="2920.0" y="82" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: upsert</text>
+<text x="2920.0" y="99" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">contact</text>
+<text x="2920.0" y="118" font-size="11.5" fill="#6a737d" text-anchor="middle">POST</text>
+<rect x="3100" y="-40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3150.0" y="17.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">SW</text>
+<text x="3150.0" y="82" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Route by tier</text>
+<rect x="3340" y="-260" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3390.0" y="-203.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="3390.0" y="-138" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: create</text>
+<text x="3390.0" y="-121" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">deal</text>
+<text x="3390.0" y="-102" font-size="11.5" fill="#6a737d" text-anchor="middle">POST</text>
+<rect x="3570" y="-360" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3620.0" y="-303.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<text x="3620.0" y="-238" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: hot lead to</text>
+<text x="3620.0" y="-221" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">AE</text>
+<text x="3620.0" y="-202" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
+<rect x="3570" y="-160" width="300" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3586" y="-130" font-size="13" font-weight="700" fill="#7048e8">LLM</text>
+<text x="3586" y="-106" font-size="14" font-weight="600" fill="#1f2328">Draft first reply</text>
+<circle cx="3610" cy="100" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3610" y="106" font-size="15" font-weight="700" fill="#c96442" text-anchor="middle">A\</text>
+<text x="3610.0" y="160" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Claude Opus (reply)</text>
+<text x="3610.0" y="179" font-size="11.5" fill="#6a737d" text-anchor="middle">claude-opus-5-5</text>
+<rect x="3920" y="-160" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3970.0" y="-103.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="3970.0" y="-38" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Inbound reply</text>
+<text x="3970.0" y="-21" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">autonomy = auto?</text>
+<rect x="4150" y="-60" width="100" height="100" rx="10" fill="#ffffff" stroke="#e03131" stroke-width="3"/>
+<text x="4200.0" y="-3.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<rect x="4220" y="-72" width="42" height="20" rx="10" fill="#e03131"/><text x="4241" y="-57" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">GATE</text>
+<text x="4200.0" y="62" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: AE approves</text>
+<text x="4200.0" y="79" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">first reply</text>
+<text x="4200.0" y="98" font-size="11.5" fill="#6a737d" text-anchor="middle">send and wait: approval</text>
+<rect x="4380" y="-60" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="4430.0" y="-3.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="4430.0" y="62" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: AE approves</text>
+<text x="4430.0" y="79" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">first reply:</text>
+<text x="4430.0" y="96" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">approved?</text>
+<rect x="4610" y="-160" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="4660.0" y="-103.0" font-size="15" font-weight="700" fill="#c92a2a" text-anchor="middle">GMAIL</text>
+<text x="4660.0" y="-38" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gmail: send reply</text>
+<rect x="4610" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="4660.0" y="97.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<text x="4660.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: AE replies</text>
+<text x="4660.0" y="179" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">personally</text>
+<text x="4660.0" y="198" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
+<rect x="3340" y="60" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3390.0" y="117.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="3390.0" y="182" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: add to</text>
+<text x="3390.0" y="199" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">nurture list</text>
+<text x="3390.0" y="218" font-size="11.5" fill="#6a737d" text-anchor="middle">PUT NURTURE_LIST_ID</text>
+<rect x="3340" y="240" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="3390.0" y="297.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="3390.0" y="362" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: mark not a</text>
+<text x="3390.0" y="379" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">fit</text>
+<text x="3390.0" y="398" font-size="11.5" fill="#6a737d" text-anchor="middle">PATCH</text>
+<rect x="1610" y="220" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1660.0" y="277.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<text x="1660.0" y="342" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: lead not</text>
+<text x="1660.0" y="359" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">processed</text>
+<text x="1660.0" y="378" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
+<rect x="4840" y="40" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="4890.0" y="97.0" font-size="19" font-weight="700" fill="#1864ab" text-anchor="middle">PG</text>
+<text x="4890.0" y="162" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Audit: inbound lead</text><text x="2314.0" y="436" font-size="13" fill="#868e96">Section 3 of 4</text></svg>

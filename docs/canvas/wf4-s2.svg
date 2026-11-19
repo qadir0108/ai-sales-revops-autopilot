@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1280.0 -230.0 1500 900" width="1500" height="900" font-family="Segoe UI, Arial, sans-serif"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dee2e6"/></pattern></defs><rect x="1280.0" y="-230.0" width="1500" height="900" fill="#fafbfc"/><rect x="1280.0" y="-230.0" width="1500" height="900" fill="url(#dots)"/><rect x="-200" y="-620" width="820" height="180" rx="6" fill="#fff5d6" stroke="#f0d78c"/>
+<text x="-188" y="-594" font-size="15" font-weight="700" fill="#3d3a2a">Meeting prep &amp; CRM update</text>
+<text x="-188" y="-570" font-size="12.5" font-weight="400" fill="#3d3a2a">Before each sales meeting the AE gets a one-page brief (account, history, open questions). After the call, the</text>
+<text x="-188" y="-554" font-size="12.5" font-weight="400" fill="#3d3a2a">transcript is summarised and Claude proposes CRM updates; deal stage, amount and close date change only after</text>
+<text x="-188" y="-538" font-size="12.5" font-weight="400" fill="#3d3a2a">the AE confirms the exact diff.</text>
+<path d="M960.0,60 C960.0,0 1070.0,0 1070.0,-60" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="960.0" y="52" font-size="10.5" fill="#7048e8" text-anchor="middle">model</text>
+<path d="M960.0,520 C960.0,460 1070.0,460 1070.0,400" fill="none" stroke="#9775fa" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="960.0" y="512" font-size="10.5" fill="#7048e8" text-anchor="middle">model</text>
+<path d="M2050,350.0 C2115.0,350.0 2115.0,350.0 2180,350.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2171,345.0 L2180,350.0 L2171,355.0 z" fill="#8f99a8"/>
+<path d="M100,-110.0 C165.0,-110.0 165.0,-110.0 230,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M221,-115.0 L230,-110.0 L221,-105.0 z" fill="#8f99a8"/>
+<path d="M330,-110.0 C395.0,-110.0 395.0,-110.0 460,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M451,-115.0 L460,-110.0 L451,-105.0 z" fill="#8f99a8"/>
+<path d="M560,-110.0 C625.0,-110.0 625.0,-110.0 690,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M681,-115.0 L690,-110.0 L681,-105.0 z" fill="#8f99a8"/>
+<path d="M790,-110.0 C855.0,-110.0 855.0,-110.0 920,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M911,-115.0 L920,-110.0 L911,-105.0 z" fill="#8f99a8"/>
+<path d="M1220,-110.0 C1280,-110.0 1200,-110.0 1260,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1251,-115.0 L1260,-110.0 L1251,-105.0 z" fill="#8f99a8"/>
+<path d="M1360,-110.0 C1425.0,-110.0 1425.0,-110.0 1490,-110.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1481,-115.0 L1490,-110.0 L1481,-105.0 z" fill="#8f99a8"/>
+<path d="M1590,-110.0 C2115.0,-110.0 2115.0,150.0 2640,150.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2631,145.0 L2640,150.0 L2631,155.0 z" fill="#8f99a8"/>
+<path d="M100,350.0 C165.0,350.0 165.0,350.0 230,350.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M221,345.0 L230,350.0 L221,355.0 z" fill="#8f99a8"/>
+<path d="M330,350.0 C395.0,350.0 395.0,350.0 460,350.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M451,345.0 L460,350.0 L451,355.0 z" fill="#8f99a8"/>
+<path d="M560,350.0 C625.0,350.0 625.0,350.0 690,350.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M681,345.0 L690,350.0 L681,355.0 z" fill="#8f99a8"/>
+<path d="M790,350.0 C855.0,350.0 855.0,350.0 920,350.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M911,345.0 L920,350.0 L911,355.0 z" fill="#8f99a8"/>
+<path d="M1220,350.0 C1280,350.0 1200,350.0 1260,350.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1251,345.0 L1260,350.0 L1251,355.0 z" fill="#8f99a8"/>
+<path d="M1360,350.0 C1425.0,350.0 1425.0,450.0 1490,450.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1481,445.0 L1490,450.0 L1481,455.0 z" fill="#8f99a8"/>
+<path d="M1590,450.0 C1655.0,450.0 1655.0,450.0 1720,450.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1711,445.0 L1720,450.0 L1711,455.0 z" fill="#8f99a8"/>
+<path d="M1820,433.3333333333333 C1885.0,433.3333333333333 1885.0,350.0 1950,350.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M1941,345.0 L1950,350.0 L1941,355.0 z" fill="#8f99a8"/>
+<text x="1826" y="428.3333333333333" font-size="11" fill="#5c6370">true</text>
+<path d="M1820,466.6666666666667 C2230.0,466.6666666666667 2230.0,150.0 2640,150.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2631,145.0 L2640,150.0 L2631,155.0 z" fill="#8f99a8"/>
+<text x="1826" y="461.6666666666667" font-size="11" fill="#5c6370">false</text>
+<path d="M2280,333.3333333333333 C2345.0,333.3333333333333 2345.0,290.0 2410,290.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2401,285.0 L2410,290.0 L2401,295.0 z" fill="#8f99a8"/>
+<text x="2286" y="328.3333333333333" font-size="11" fill="#5c6370">true</text>
+<path d="M2280,366.6666666666667 C2460.0,366.6666666666667 2460.0,150.0 2640,150.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2631,145.0 L2640,150.0 L2631,155.0 z" fill="#8f99a8"/>
+<text x="2286" y="361.6666666666667" font-size="11" fill="#5c6370">false</text>
+<path d="M2510,290.0 C2575.0,290.0 2575.0,150.0 2640,150.0" fill="none" stroke="#8f99a8" stroke-width="2"/>
+<path d="M2631,145.0 L2640,150.0 L2631,155.0 z" fill="#8f99a8"/>
+<rect x="0" y="-160" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<path d="M2,-120 L-14,-110 L2,-100" fill="#e8590c"/>
+<text x="50.0" y="-103.0" font-size="19" font-weight="700" fill="#e8590c" text-anchor="middle">CRON</text>
+<text x="50.0" y="-38" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Every 30 minutes</text>
+<rect x="230" y="-160" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="280.0" y="-103.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="280.0" y="-38" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: meetings</text>
+<text x="280.0" y="-21" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">in next 2 h</text>
+<text x="280.0" y="-2" font-size="11.5" fill="#6a737d" text-anchor="middle">POST</text>
+<rect x="460" y="-160" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="510.0" y="-103.0" font-size="15" font-weight="700" fill="#0c8599" text-anchor="middle">SPLIT</text>
+<text x="510.0" y="-38" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">One per meeting</text>
+<rect x="690" y="-160" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="740.0" y="-103.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="740.0" y="-38" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: account +</text>
+<text x="740.0" y="-21" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">history</text>
+<text x="740.0" y="-2" font-size="11.5" fill="#6a737d" text-anchor="middle">GET</text>
+<rect x="920" y="-160" width="300" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="936" y="-130" font-size="13" font-weight="700" fill="#7048e8">LLM</text>
+<text x="936" y="-106" font-size="14" font-weight="600" fill="#1f2328">Write meeting brief</text>
+<circle cx="960" cy="100" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="960" y="106" font-size="15" font-weight="700" fill="#c96442" text-anchor="middle">A\</text>
+<text x="960.0" y="160" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Claude Opus (brief)</text>
+<text x="960.0" y="179" font-size="11.5" fill="#6a737d" text-anchor="middle">claude-opus-5-5</text>
+<rect x="1260" y="-160" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1310.0" y="-103.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<text x="1310.0" y="-38" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Slack: brief to AE</text>
+<text x="1310.0" y="-19" font-size="11.5" fill="#6a737d" text-anchor="middle">post: message</text>
+<rect x="1490" y="-160" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1540.0" y="-103.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="1540.0" y="-38" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: mark brief</text>
+<text x="1540.0" y="-21" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">sent</text>
+<text x="1540.0" y="-2" font-size="11.5" fill="#6a737d" text-anchor="middle">PATCH</text>
+<rect x="0" y="300" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<path d="M2,340 L-14,350 L2,360" fill="#e8590c"/>
+<text x="50.0" y="357.0" font-size="19" font-weight="700" fill="#e8590c" text-anchor="middle">HOOK</text>
+<text x="50.0" y="422" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Call transcript</text>
+<text x="50.0" y="439" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">ready</text>
+<rect x="230" y="300" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="280.0" y="357.0" font-size="19" font-weight="700" fill="#5c7cfa" text-anchor="middle">SET</text>
+<text x="280.0" y="422" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Prepare transcript</text>
+<rect x="460" y="300" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="510.0" y="357.0" font-size="19" font-weight="700" fill="#f08c00" text-anchor="middle">{ }</text>
+<text x="510.0" y="422" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Redact transcript</text>
+<rect x="690" y="300" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="740.0" y="357.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="740.0" y="422" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: current</text>
+<text x="740.0" y="439" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">deal</text>
+<text x="740.0" y="458" font-size="11.5" fill="#6a737d" text-anchor="middle">GET</text>
+<rect x="920" y="300" width="300" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="936" y="330" font-size="13" font-weight="700" fill="#7048e8">EXTRACT</text>
+<text x="936" y="354" font-size="14" font-weight="600" fill="#1f2328">Summarise call + propose CRM</text>
+<text x="936" y="371" font-size="14" font-weight="600" fill="#1f2328">update</text>
+<circle cx="960" cy="560" r="40" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="960" y="566" font-size="15" font-weight="700" fill="#c96442" text-anchor="middle">A\</text>
+<text x="960.0" y="620" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Claude Opus (call</text>
+<text x="960.0" y="637" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">summary)</text>
+<text x="960.0" y="656" font-size="11.5" fill="#6a737d" text-anchor="middle">claude-opus-5-5</text>
+<rect x="1260" y="300" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1310.0" y="357.0" font-size="19" font-weight="700" fill="#f08c00" text-anchor="middle">{ }</text>
+<text x="1310.0" y="422" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Diff vs CRM</text>
+<rect x="1490" y="400" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1540.0" y="457.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="1540.0" y="522" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: add call</text>
+<text x="1540.0" y="539" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">note + tasks</text>
+<text x="1540.0" y="558" font-size="11.5" fill="#6a737d" text-anchor="middle">POST</text>
+<rect x="1720" y="400" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="1770.0" y="457.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="1770.0" y="522" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Deal fields change?</text>
+<rect x="1950" y="300" width="100" height="100" rx="10" fill="#ffffff" stroke="#e03131" stroke-width="3"/>
+<text x="2000.0" y="357.0" font-size="15" font-weight="700" fill="#4a154b" text-anchor="middle">SLACK</text>
+<rect x="2020" y="288" width="42" height="20" rx="10" fill="#e03131"/><text x="2041" y="303" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">GATE</text>
+<text x="2000.0" y="422" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: AE confirms</text>
+<text x="2000.0" y="439" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">CRM update</text>
+<text x="2000.0" y="458" font-size="11.5" fill="#6a737d" text-anchor="middle">send and wait: approval</text>
+<rect x="2180" y="300" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2230.0" y="357.0" font-size="19" font-weight="700" fill="#2f9e44" text-anchor="middle">IF</text>
+<text x="2230.0" y="422" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Gate: AE confirms</text>
+<text x="2230.0" y="439" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">CRM update:</text>
+<text x="2230.0" y="456" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">approved?</text>
+<rect x="2410" y="240" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2460.0" y="297.0" font-size="19" font-weight="700" fill="#3b5bdb" text-anchor="middle">HTTP</text>
+<text x="2460.0" y="362" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">HubSpot: update</text>
+<text x="2460.0" y="379" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">deal</text>
+<text x="2460.0" y="398" font-size="11.5" fill="#6a737d" text-anchor="middle">PATCH</text>
+<rect x="2640" y="100" width="100" height="100" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+<text x="2690.0" y="157.0" font-size="19" font-weight="700" fill="#1864ab" text-anchor="middle">PG</text>
+<text x="2690.0" y="222" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Audit: meetings</text><text x="1294.0" y="656.0" font-size="13" fill="#868e96">Section 2 of 4 (row 1, column 2)</text></svg>

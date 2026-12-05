@@ -37,3 +37,14 @@ docker cp workflows/<file>.json <n8n>:/tmp/ && docker exec <n8n> n8n import:work
 Credentials: HubSpot app token, Gmail OAuth2, Slack, Anthropic, Postgres, Qdrant, OpenAI embeddings, sequencer and enrichment API keys (header auth). Environment: `ICP_DESCRIPTION`, `VALUE_PROP`, `DAILY_SEND_CAP`, `EU_LEGITIMATE_INTEREST`, `BOOKING_LINK`, `NURTURE_LIST_ID`, `OUTBOUND_CAMPAIGN_ID`, `QUARTER_QUOTA`, `HEAD_OF_SALES_EMAIL`, `ENRICHMENT_API_URL`, `SEQUENCER_API_URL`, `NEWS_API_URL`. Workflows import inactive.
 
 Reference design by Kamran Qadir. MIT licence.
+
+---
+
+## About the author
+
+**Kamran Qadir** is a software, AI and data consultant and the founder of [Transynq](https://transynq.io), a transport management system.
+
+- [AI integration and automation consulting](https://kamranqadir.com/consulting/ai-automation)
+- [CRM implementation and integration consulting](https://kamranqadir.com/consulting/enterprise-systems/crm)
+
+[kamranqadir.com](https://kamranqadir.com) · [More repositories](https://qadir0108.github.io/open-source/) · [LinkedIn](https://www.linkedin.com/in/kamranqadir)

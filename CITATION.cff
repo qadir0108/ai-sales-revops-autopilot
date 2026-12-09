@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this design, please cite it as below."
+title: "AI Sales & RevOps Autopilot: 6 n8n workflows on HubSpot with Claude"
+abstract: "A reference design for B2B lead generation and sales automation in 6 n8n workflows on HubSpot with Claude: inbound qualification, personalised outbound, reply handling, meeting prep with CRM updates and a weekly pipeline review, with compliance checks in code and human approval gates."
+type: software
+license: MIT
+date-released: "2026-11-19"
+url: "https://kamranqadir.com/consulting/ai-automation/business-process-automation"
+repository-code: "https://github.com/qadir0108/ai-sales-revops-autopilot"
+keywords:
+  - sales automation
+  - revops
+  - n8n
+  - hubspot
+  - claude
+  - lead qualification
+  - ai agents
+  - transynq
+authors:
+  - family-names: Qadir
+    given-names: Kamran
+    website: "https://kamranqadir.com"
